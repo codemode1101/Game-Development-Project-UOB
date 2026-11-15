@@ -1,0 +1,29 @@
+{
+  "name": "heart-hunter-mern",
+  "version": "1.0.0",
+  "description": "Heart Hunter - Real-time MERN stack puzzle game using the Heart API, Socket.io, and Event-driven Architecture",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install && npm install --prefix server && npm install --prefix client",
+    "dev": "concurrently \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "start:server": "npm start --prefix server",
+    "dev:server": "npm run dev --prefix server",
+    "dev:client": "npm run dev --prefix client",
+    "test:server": "npm test --prefix server",
+    "build:client": "npm run build --prefix client"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "keywords": [
+    "mern",
+    "heart-api",
+    "react",
+    "express",
+    "socket.io",
+    "event-emitter",
+    "mongodb"
+  ],
+  "author": "Bijon",
+  "license": "MIT"
+}
