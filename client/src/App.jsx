@@ -1,0 +1,50 @@
+import React from 'react';
+import { Routes, Route, Navigate } from 'react-router-dom';
+import { Navbar } from './components/Navbar';
+import { ProtectedRoute } from './components/ProtectedRoute';
+import { Home } from './pages/Home';
+import { Login } from './pages/Login';
+import { Register } from './pages/Register';
+import { Play } from './pages/Play';
+import { Leaderboard } from './pages/Leaderboard';
+import { Profile } from './pages/Profile';
+
+function App() {
+  return (
+    <div className="min-h-screen flex flex-col bg-[#0b0a12] text-slate-100">
+      <Navbar />
+      <main className="flex-1">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+          <Route
+            path="/play"
+            element={
+              <ProtectedRoute>
+                <Play />
+              </ProtectedRoute>
+            }
+          />
+          <Route path="/leaderboard" element={<Leaderboard />} />
+          <Route
+            path="/profile"
+            element={
+              <ProtectedRoute>
+                <Profile />
+              </ProtectedRoute>
+            }
+          />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </main>
+
+      {/* Global Footer */}
+      <footer className="border-t border-slate-900 py-6 text-center text-xs text-slate-600 font-mono">
+        <p>Heart Hunter &copy; 2026 &bull; University of Bedfordshire &bull; MERN Architecture</p>
+      </footer>
+    </div>
+  );
+}
+
+export default App;
