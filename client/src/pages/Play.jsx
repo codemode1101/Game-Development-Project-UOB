@@ -1,0 +1,221 @@
+import React, { useEffect, useState, useCallback } from 'react';
+import { useGame } from '../hooks/useGame';
+import { useAuth } from '../hooks/useAuth';
+import { PuzzleImage } from '../components/PuzzleImage';
+import { NumberPad } from '../components/NumberPad';
+import { Timer } from '../components/Timer';
+import { ScoreBoard } from '../components/ScoreBoard';
+import { LivesDisplay } from '../components/LivesDisplay';
+import { StreakBadge } from '../components/StreakBadge';
+import { GameOverModal } from '../components/GameOverModal';
+import { Play as PlayIcon, AlertCircle, CheckCircle, XCircle, Clock, Loader2, Sparkles } from 'lucide-react';
+
+export const Play = () => {
+  const { user } = useAuth();
+  const {
+    gameState,
+    currentRound,
+    loading,
+    submitting,
+    error,
+    lastResult,
+    eliminatedDigits,
+    startNewGame,
+    resumeGame,
+    submitAnswer,
+    requestHint,
+    clearLastResult,
+  } = useGame();
+
+  const [feedback, setFeedback] = useState(null);
+
+  // Resume existing active game or check state on mount
+  useEffect(() => {
+    resumeGame();
+  }, [resumeGame]);
+
+  // Handle feedback animation when answer is returned
+  useEffect(() => {
+    if (lastResult) {
+      if (lastResult.isCorrect) {
+        setFeedback({
+          type: 'success',
+          text: `CORRECT! +${lastResult.pointsAwarded} PTS`,
+          streak: lastResult.streak,
+        });
+      } else {
+        setFeedback({
+          type: 'error',
+          text: `INCORRECT! (Correct answer was ${lastResult.solution})`,
+          livesLeft: lastResult.lives,
+        });
+      }
+
+      const timer = setTimeout(() => {
+        setFeedback(null);
+      }, 2500);
+
+      return () => clearTimeout(timer);
+    }
+  }, [lastResult]);
+
+  // Timer expiration handler
+  const handleTimerExpire = useCallback(() => {
+    if (submitting || !gameState || !currentRound || currentRound.answered) return;
+    // Submitting an invalid digit (e.g. -1 or trigger check) signals timeout on server
+    submitAnswer(-1).catch((err) => {
+      console.warn('Timer expiration submission error:', err.message);
+    });
+  }, [submitting, gameState, currentRound, submitAnswer]);
+
+  const handleDigitSelect = async (digit) => {
+    if (submitting || !currentRound || currentRound.answered) return;
+    try {
+      await submitAnswer(digit);
+    } catch (err) {
+      console.error('Answer submission error:', err);
+    }
+  };
+
+  const handleHintClick = async () => {
+    try {
+      await requestHint();
+    } catch (err) {
+      console.warn('Hint request error:', err.message);
+    }
+  };
+
+  // If no game is active yet, present the "Start Game" launch screen
+  if (!gameState || gameState.status === 'completed') {
+    return (
+      <div className="max-w-2xl mx-auto px-4 py-12 flex flex-col items-center justify-center min-h-[75vh] text-center space-y-6">
+        <div className="w-20 h-20 rounded-3xl bg-rose-500/20 border-2 border-rose-500/40 text-rose-400 flex items-center justify-center shadow-xl shadow-rose-500/20">
+          <PlayIcon className="w-10 h-10 fill-current animate-pulse-fast ml-1" />
+        </div>
+
+        <div className="space-y-2">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-white">
+            HEART HUNTER ARENA
+          </h1>
+          <p className="text-sm sm:text-base text-slate-400 max-w-md mx-auto">
+            Ready to test your pattern recognition speed? Complete 10 rounds,
+            scale through 3 difficulty tiers, and beat the high scores!
+          </p>
+        </div>
+
+        {error && (
+          <div className="flex items-center gap-2 p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs">
+            <AlertCircle className="w-4 h-4 shrink-0" />
+            <span>{error}</span>
+          </div>
+        )}
+
+        <button
+          onClick={startNewGame}
+          disabled={loading}
+          className="flex items-center gap-3 px-8 py-4 rounded-xl font-bold text-lg text-white bg-gradient-to-r from-rose-600 to-rose-500 hover:from-rose-500 hover:to-rose-400 shadow-xl shadow-rose-600/30 transition-all hover:scale-105 disabled:opacity-50"
+        >
+          {loading ? (
+            <Loader2 className="w-6 h-6 animate-spin" />
+          ) : (
+            <>
+              <PlayIcon className="w-5 h-5 fill-current" />
+              <span>START NEW GAME</span>
+            </>
+          )}
+        </button>
+
+        {/* GameOverModal if previous run just ended */}
+        <GameOverModal gameState={gameState} onPlayAgain={startNewGame} />
+      </div>
+    );
+  }
+
+  return (
+    <div className="max-w-4xl mx-auto px-4 py-6 sm:py-8 space-y-6">
+      {/* Top Status Bar: Lives & Streaks */}
+      <div className="flex items-center justify-between">
+        <LivesDisplay lives={gameState.lives} maxLives={3} />
+        <StreakBadge streak={gameState.streak} />
+      </div>
+
+      {/* Main Scoreboard: Score, Round, Level */}
+      <ScoreBoard
+        score={gameState.score}
+        currentRound={gameState.currentRoundNumber}
+        maxRounds={gameState.maxRounds}
+        level={gameState.level}
+      />
+
+      {/* Countdown Timer */}
+      {currentRound && (
+        <Timer
+          key={`timer-${currentRound.roundNumber}`}
+          expiresAt={currentRound.expiresAt}
+          totalDuration={currentRound.timeAllowed}
+          onExpire={handleTimerExpire}
+        />
+      )}
+
+      {/* Interactive Play Arena */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+        {/* Left Column: Heart Puzzle Image */}
+        <div className="space-y-3">
+          {currentRound ? (
+            <PuzzleImage
+              imageUrl={currentRound.imageUrl}
+              roundNumber={currentRound.roundNumber}
+            />
+          ) : (
+            <div className="h-[280px] rounded-2xl glass-panel flex items-center justify-center">
+              <Loader2 className="w-8 h-8 animate-spin text-rose-500" />
+            </div>
+          )}
+
+          {/* Feedback banner */}
+          {feedback && (
+            <div
+              className={`flex items-center justify-center gap-2 p-3 rounded-xl border text-sm font-bold tracking-wide animate-bounce transition-all ${
+                feedback.type === 'success'
+                  ? 'bg-emerald-950/60 border-emerald-500/50 text-emerald-300 shadow-lg shadow-emerald-500/20'
+                  : 'bg-rose-950/60 border-rose-500/50 text-rose-300 shadow-lg shadow-rose-500/20'
+              }`}
+            >
+              {feedback.type === 'success' ? (
+                <CheckCircle className="w-5 h-5 text-emerald-400" />
+              ) : (
+                <XCircle className="w-5 h-5 text-rose-400" />
+              )}
+              <span>{feedback.text}</span>
+            </div>
+          )}
+        </div>
+
+        {/* Right Column: Arcade Digit Keypad & Hint Button */}
+        <div className="glass-panel p-4 sm:p-6 rounded-2xl space-y-4 flex flex-col items-center">
+          <div className="w-full text-center space-y-1">
+            <h3 className="text-sm font-bold uppercase tracking-wider text-slate-300">
+              Select Your Answer
+            </h3>
+            <p className="text-xs text-slate-400">
+              Count the target hearts or compute the formula value
+            </p>
+          </div>
+
+          <NumberPad
+            onSelectDigit={handleDigitSelect}
+            disabled={submitting || loading || !currentRound}
+            eliminatedDigits={eliminatedDigits}
+            onRequestHint={handleHintClick}
+            hintAvailable={!currentRound?.hintUsed}
+            hintCost={50}
+            score={gameState.score}
+          />
+        </div>
+      </div>
+
+      {/* Modal triggered when game ends */}
+      <GameOverModal gameState={gameState} onPlayAgain={startNewGame} />
+    </div>
+  );
+};
