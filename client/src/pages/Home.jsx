@@ -1,5 +1,7 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import confetti from 'canvas-confetti';
 import { useAuth } from '../hooks/useAuth';
 import {
   Fish,
@@ -32,11 +34,30 @@ export const Home = () => {
     }
   };
 
+  const triggerReefSplash = () => {
+    confetti({
+      particleCount: 45,
+      spread: 70,
+      origin: { y: 0.45 },
+      colors: ['#ff5a1f', '#00b4ff', '#ffd500', '#ffffff', '#38bdf8'],
+    });
+  };
+
   return (
-    <div className="max-w-6xl mx-auto px-4 py-8 sm:py-16 space-y-16 animate-fadeIn">
+    <motion.div
+      initial={{ opacity: 0, y: 18 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.65, ease: 'easeOut' }}
+      className="max-w-6xl mx-auto px-4 py-8 sm:py-16 space-y-16"
+    >
 
       {/* ── Finding Nemo Hero ── */}
-      <div className="text-center space-y-6 max-w-3xl mx-auto">
+      <motion.div
+        initial={{ opacity: 0, scale: 0.96 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.6, delay: 0.1 }}
+        className="text-center space-y-6 max-w-3xl mx-auto"
+      >
 
         {/* Badge */}
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider border"
@@ -50,7 +71,13 @@ export const Home = () => {
           <p className="text-sm font-nemo-sub tracking-[0.38em] uppercase text-sky-100/90 drop-shadow">
             Finding Nemo Edition &bull; Just Keep Swimming
           </p>
-          <div className="inline-block">
+          <motion.div
+            whileHover={{ scale: 1.04 }}
+            whileTap={{ scale: 0.96 }}
+            onClick={triggerReefSplash}
+            className="inline-block cursor-pointer"
+            title="Click for a Reef Splash!"
+          >
             <span className="block text-xl sm:text-2xl font-nemo text-white tracking-[0.22em] uppercase -mb-2 opacity-95">
               FINDING
             </span>
@@ -65,7 +92,7 @@ export const Home = () => {
                 fill="#ffffff"
               />
             </svg>
-          </div>
+          </motion.div>
           <p className="text-xs font-mono tracking-widest text-sky-200/80 uppercase pt-1">
             Episode CIS045-3 &nbsp;&bull;&nbsp; The Great Barrier Reef Protocol
           </p>
@@ -126,10 +153,16 @@ export const Home = () => {
             <span>Reef Leaderboard</span>
           </Link>
         </div>
-      </div>
+      </motion.div>
 
       {/* ── Hero Ocean Banner with Finding Nemo Poster & Coral Imagery ── */}
-      <div className="relative rounded-3xl overflow-hidden border-2 shadow-2xl group animate-float"
+      <motion.div
+        initial={{ opacity: 0, y: 28 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.6 }}
+        whileHover={{ y: -4 }}
+        className="relative rounded-3xl overflow-hidden border-2 shadow-2xl group animate-float"
         style={{ borderColor:'rgba(255,107,53,0.45)', boxShadow:'0 20px 60px rgba(0,20,55,0.65)', background:'rgba(0,28,61,0.85)' }}>
         <div className="relative h-72 sm:h-96 w-full overflow-hidden">
           <img
@@ -182,10 +215,16 @@ export const Home = () => {
             </span>
           </div>
         </div>
-      </div>
+      </motion.div>
 
       {/* ── 3 Feature Cards with Ocean Imagery ── */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.55 }}
+        className="grid grid-cols-1 md:grid-cols-3 gap-6"
+      >
 
         {/* Card 1 — Clownfish (Game Rounds) */}
         <div className="rounded-2xl glass-panel overflow-hidden group hover:-translate-y-1 transition-all"
@@ -273,7 +312,7 @@ export const Home = () => {
             </p>
           </div>
         </div>
-      </div>
+      </motion.div>
 
       {/* ── Architecture Panel (CIS045-3) ── */}
       <div className="p-8 rounded-3xl glass-panel-glow space-y-6" style={{ borderColor:'rgba(0,212,232,0.3)' }}>
@@ -317,6 +356,6 @@ export const Home = () => {
           </div>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 };

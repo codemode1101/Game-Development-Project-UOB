@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { useAuth } from '../hooks/useAuth';
-import { Fish, Trophy, User, LogOut, Play, Volume2, VolumeX, ShieldCheck } from 'lucide-react';
+import { Fish, Trophy, User, LogOut, Play, Volume2, VolumeX, ShieldCheck, Music } from 'lucide-react';
 import { audioManager } from '../utils/audio';
 import { playMicroGlitch } from '../utils/glitchSound';
 
@@ -83,14 +84,31 @@ export const Navbar = () => {
             </Link>
           )}
 
-          {/* Audio Sound Toggle */}
-          <button
+          {/* Looping Melody BGM & Audio Sound Toggle */}
+          <motion.button
+            whileHover={{ scale: 1.06 }}
+            whileTap={{ scale: 0.92 }}
             onClick={handleToggleSound}
-            title={muted ? 'Unmute Audio' : 'Mute Audio'}
-            className="p-2 rounded-lg text-slate-400 hover:text-cyan-300 hover:bg-slate-800/60 transition-colors"
+            title={muted ? 'Unmute Melody BGM & SFX' : 'Mute Melody BGM & SFX'}
+            className={`flex items-center space-x-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-mono transition-colors ${
+              muted
+                ? 'text-slate-400 border-slate-700/60 bg-slate-900/40 hover:text-white'
+                : 'text-cyan-300 border-cyan-400/40 bg-cyan-500/15 hover:bg-cyan-500/25 shadow-sm shadow-cyan-500/20'
+            }`}
           >
-            {muted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4 text-cyan-400" />}
-          </button>
+            {muted ? (
+              <>
+                <VolumeX className="w-4 h-4 text-rose-400" />
+                <span className="hidden md:inline">Muted</span>
+              </>
+            ) : (
+              <>
+                <Music className="w-3.5 h-3.5 text-cyan-300 animate-bounce" />
+                <Volume2 className="w-4 h-4 text-cyan-300" />
+                <span className="hidden md:inline">BGM</span>
+              </>
+            )}
+          </motion.button>
 
           {isAuthenticated ? (
             <>

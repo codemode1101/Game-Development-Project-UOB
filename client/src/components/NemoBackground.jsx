@@ -69,6 +69,63 @@ export const NemoBackground = () => {
       };
     });
 
+    // 4. Drifting Bioluminescent Jellyfish
+    const jellies = Array.from({ length: 5 }, () => ({
+      x: Math.random() * width,
+      y: height + Math.random() * 300,
+      r: 12 + Math.random() * 14,
+      speed: 0.25 + Math.random() * 0.35,
+      phase: Math.random() * Math.PI * 2,
+      color: ['#f472b6', '#38bdf8', '#c084fc', '#2dd4bf'][Math.floor(Math.random() * 4)],
+    }));
+
+    // 5. Interactive Cursor Bubble Trail
+    const cursorBubbles = [];
+    const handleMouseMove = (e) => {
+      if (Math.random() > 0.45) return;
+      cursorBubbles.push({
+        x: e.clientX + (Math.random() - 0.5) * 14,
+        y: e.clientY + (Math.random() - 0.5) * 14,
+        r: 2 + Math.random() * 4.5,
+        vy: -0.9 - Math.random() * 1.2,
+        vx: (Math.random() - 0.5) * 0.6,
+        alpha: 0.75,
+      });
+      if (cursorBubbles.length > 45) cursorBubbles.shift();
+    };
+    window.addEventListener('mousemove', handleMouseMove);
+
+    const drawJellyfish = (j, t) => {
+      const pulse = Math.sin(t * 0.004 + j.phase);
+      const bellW = j.r * (1 + pulse * 0.12);
+      const bellH = j.r * 0.72 * (1 - pulse * 0.1);
+      const xPos = j.x + Math.sin(t * 0.0012 + j.phase) * 18;
+
+      ctx.save();
+      ctx.translate(xPos, j.y);
+      ctx.globalAlpha = 0.36;
+
+      // Tentacles
+      ctx.strokeStyle = j.color;
+      ctx.lineWidth = 1.4;
+      for (let i = -2; i <= 2; i++) {
+        ctx.beginPath();
+        ctx.moveTo(i * (bellW * 0.28), 0);
+        const wave = Math.sin(t * 0.005 + j.phase + i) * 6;
+        ctx.quadraticCurveTo(i * (bellW * 0.28) + wave, j.r * 0.8, i * (bellW * 0.25) - wave, j.r * 1.6);
+        ctx.stroke();
+      }
+
+      // Bell
+      ctx.beginPath();
+      ctx.arc(0, 0, bellW, Math.PI, 0);
+      ctx.quadraticCurveTo(bellW, bellH * 0.35, 0, bellH * 0.2);
+      ctx.quadraticCurveTo(-bellW, bellH * 0.35, -bellW, 0);
+      ctx.fillStyle = j.color;
+      ctx.fill();
+      ctx.restore();
+    };
+
     const drawFish = (f, t) => {
       const yPos = f.y + Math.sin(t * 0.002 + f.phase) * f.bobAmp;
       const tailWag = Math.sin(t * 0.012 + f.phase) * 0.28;
@@ -187,6 +244,33 @@ export const NemoBackground = () => {
         ctx.fill();
       });
 
+      // Drifting Bioluminescent Jellyfish
+      jellies.forEach((j) => {
+        j.y -= j.speed;
+        if (j.y < -j.r * 3) {
+          j.y = height + j.r * 2;
+          j.x = Math.random() * width;
+        }
+        drawJellyfish(j, t || 0);
+      });
+
+      // Interactive Cursor Bubble Trail
+      for (let i = cursorBubbles.length - 1; i >= 0; i--) {
+        const cb = cursorBubbles[i];
+        cb.x += cb.vx;
+        cb.y += cb.vy;
+        cb.alpha -= 0.015;
+        if (cb.alpha <= 0) {
+          cursorBubbles.splice(i, 1);
+          continue;
+        }
+        ctx.beginPath();
+        ctx.arc(cb.x, cb.y, cb.r, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(186, 230, 253, ${cb.alpha})`;
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+      }
+
       animationFrameId = requestAnimationFrame(render);
     };
 
@@ -194,6 +278,7 @@ export const NemoBackground = () => {
 
     return () => {
       window.removeEventListener('resize', handleResize);
+      window.removeEventListener('mousemove', handleMouseMove);
       cancelAnimationFrame(animationFrameId);
     };
   }, []);

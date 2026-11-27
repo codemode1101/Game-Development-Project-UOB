@@ -116,11 +116,14 @@ function playGlitchTick(ctx, startTime, freq = 1200) {
   osc.stop(startTime + 0.05);
 }
 
+import { audioManager } from './audio';
+
 /**
  * Play the full glitch sequence.
  * Call this when the loading animation starts.
  */
 export function playGlitchSequence() {
+  if (audioManager.isMuted()) return;
   try {
     const ctx = getCtx();
     const now = ctx.currentTime;

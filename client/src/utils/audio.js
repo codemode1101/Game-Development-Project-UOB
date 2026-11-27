@@ -1,6 +1,9 @@
-// Web Audio API Synthesizer for Arcade Audio Feedback (Zero External Asset Dependency)
+// Web Audio API Synthesizer for Arcade Audio Feedback & Looping Ocean Melody BGM
 let audioCtx = null;
-let isMuted = false;
+let isMuted = typeof window !== 'undefined' && localStorage.getItem('fish_hunter_muted') === 'true';
+let bgmTimer = null;
+let bgmStep = 0;
+let isBgmPlaying = false;
 
 const getAudioContext = () => {
   if (!audioCtx && typeof window !== 'undefined') {
@@ -10,16 +13,112 @@ const getAudioContext = () => {
     }
   }
   if (audioCtx && audioCtx.state === 'suspended') {
-    audioCtx.resume();
+    audioCtx.resume().catch(() => {});
   }
   return audioCtx;
 };
 
+// Whimsical underwater marimba/harp melody (C Major 7 -> A Minor 7 -> F Major 7 -> G6)
+const MELODY_NOTES = [
+  523.25, 659.25, 783.99, 987.77, 783.99, 659.25, 523.25, 392.00, // Cmaj7 arpeggio
+  440.00, 523.25, 659.25, 783.99, 659.25, 523.25, 440.00, 329.63, // Am7 arpeggio
+  349.23, 440.00, 523.25, 659.25, 523.25, 440.00, 349.23, 261.63, // Fmaj7 arpeggio
+  392.00, 493.88, 587.33, 659.25, 587.33, 493.88, 392.00, 293.66, // G6 arpeggio
+];
+
+const BASS_NOTES = [
+  130.81, null, null, null, null, null, null, null, // C3
+  110.00, null, null, null, null, null, null, null, // A2
+  87.31,  null, null, null, null, null, null, null, // F2
+  98.00,  null, null, null, null, null, null, null, // G2
+];
+
+function playMelodyNote(ctx, freq, volume = 0.045, duration = 0.65, type = 'sine') {
+  const now = ctx.currentTime;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, now);
+
+  gain.gain.setValueAtTime(0.0001, now);
+  gain.gain.linearRampToValueAtTime(volume, now + 0.03);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+
+  osc.start(now);
+  osc.stop(now + duration + 0.02);
+}
+
+function tickBgm() {
+  if (isMuted) return;
+  const ctx = getAudioContext();
+  if (!ctx || ctx.state === 'suspended') return;
+
+  const idx = bgmStep % MELODY_NOTES.length;
+  const melodyFreq = MELODY_NOTES[idx];
+  const bassFreq = BASS_NOTES[idx];
+
+  if (melodyFreq) {
+    // Soft marimba-like double harmonic
+    playMelodyNote(ctx, melodyFreq, 0.04, 0.62, 'sine');
+    playMelodyNote(ctx, melodyFreq * 2, 0.01, 0.32, 'triangle');
+  }
+
+  if (bassFreq) {
+    // Warm deep ocean pad pulse
+    playMelodyNote(ctx, bassFreq, 0.035, 2.2, 'sine');
+  }
+
+  bgmStep = (bgmStep + 1) % MELODY_NOTES.length;
+}
+
+// Auto-start BGM on first user interaction if not muted
+if (typeof window !== 'undefined') {
+  const unlockAndStart = () => {
+    const ctx = getAudioContext();
+    if (ctx && !isMuted && !isBgmPlaying) {
+      audioManager.startBgm();
+    }
+    window.removeEventListener('pointerdown', unlockAndStart);
+    window.removeEventListener('keydown', unlockAndStart);
+  };
+  window.addEventListener('pointerdown', unlockAndStart, { once: true });
+  window.addEventListener('keydown', unlockAndStart, { once: true });
+}
+
 export const audioManager = {
   isMuted: () => isMuted,
-  
+  isBgmPlaying: () => isBgmPlaying && !isMuted,
+
+  startBgm: () => {
+    if (isMuted || isBgmPlaying) return;
+    getAudioContext();
+    isBgmPlaying = true;
+    tickBgm();
+    bgmTimer = setInterval(tickBgm, 360); // Gentle 166 BPM eighth-note ocean flow
+  },
+
+  stopBgm: () => {
+    isBgmPlaying = false;
+    if (bgmTimer) {
+      clearInterval(bgmTimer);
+      bgmTimer = null;
+    }
+  },
+
   toggleMute: () => {
     isMuted = !isMuted;
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('fish_hunter_muted', String(isMuted));
+    }
+    if (isMuted) {
+      audioManager.stopBgm();
+    } else {
+      audioManager.startBgm();
+    }
     return isMuted;
   },
 
@@ -53,7 +152,7 @@ export const audioManager = {
     try {
       const ctx = getAudioContext();
       if (!ctx) return;
-      
+
       const now = ctx.currentTime;
       // Dual harmonic chime
       [523.25, 659.25, 783.99].forEach((freq, idx) => {
@@ -80,7 +179,7 @@ export const audioManager = {
     try {
       const ctx = getAudioContext();
       if (!ctx) return;
-      
+
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
 
