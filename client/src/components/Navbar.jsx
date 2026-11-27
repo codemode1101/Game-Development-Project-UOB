@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
-import { Heart, Trophy, User, LogOut, Play, ShieldAlert } from 'lucide-react';
+import { Fish, Trophy, User, LogOut, Play, Waves } from 'lucide-react';
 
 export const Navbar = () => {
   const { user, isAuthenticated, isGuest, logout } = useAuth();
@@ -10,19 +10,19 @@ export const Navbar = () => {
   const isActive = (path) => location.pathname === path;
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-rose-900/30 glass-panel">
+    <header className="sticky top-0 z-40 w-full border-b border-cyan-900/30 glass-panel">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         {/* Brand / Logo */}
         <Link to="/" className="flex items-center space-x-3 group">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-rose-600 to-rose-400 flex items-center justify-center shadow-lg shadow-rose-600/30 group-hover:scale-105 transition-transform">
-            <Heart className="w-6 h-6 text-white fill-current animate-pulse-fast" />
+          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-600 via-teal-500 to-sky-400 flex items-center justify-center shadow-lg shadow-cyan-600/30 group-hover:scale-105 transition-transform">
+            <Fish className="w-6 h-6 text-white fill-current animate-pulse-fast" />
           </div>
           <div>
-            <span className="text-xl font-bold tracking-tight bg-gradient-to-r from-white via-rose-100 to-rose-400 bg-clip-text text-transparent">
-              HEART HUNTER
+            <span className="text-xl font-bold tracking-tight bg-gradient-to-r from-white via-cyan-100 to-cyan-400 bg-clip-text text-transparent">
+              FISH HUNTER
             </span>
-            <span className="hidden sm:inline-block ml-2 text-xs px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30 font-mono">
-              v1.0
+            <span className="hidden sm:inline-block ml-2 text-xs px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 font-mono">
+              CIS045-3
             </span>
           </div>
         </Link>
@@ -33,11 +33,11 @@ export const Navbar = () => {
             to="/play"
             className={`flex items-center space-x-2 px-3 sm:px-4 py-2 rounded-lg text-sm font-medium transition-all ${
               isActive('/play')
-                ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40 shadow-sm shadow-rose-500/20'
+                ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 shadow-sm shadow-cyan-500/20'
                 : 'text-slate-300 hover:text-white hover:bg-slate-800/60'
             }`}
           >
-            <Play className="w-4 h-4 fill-current text-rose-400" />
+            <Play className="w-4 h-4 fill-current text-cyan-400" />
             <span>Play</span>
           </Link>
 
@@ -59,11 +59,11 @@ export const Navbar = () => {
                 to="/profile"
                 className={`flex items-center space-x-2 px-3 sm:px-4 py-2 rounded-lg text-sm font-medium transition-all ${
                   isActive('/profile')
-                    ? 'bg-purple-500/20 text-purple-300 border border-purple-500/40 shadow-sm shadow-purple-500/20'
+                    ? 'bg-teal-500/20 text-teal-300 border border-teal-500/40 shadow-sm shadow-teal-500/20'
                     : 'text-slate-300 hover:text-white hover:bg-slate-800/60'
                 }`}
               >
-                <User className="w-4 h-4 text-purple-400" />
+                <User className="w-4 h-4 text-teal-400" />
                 <span className="max-w-[100px] truncate">{user?.username}</span>
                 {isGuest && (
                   <span className="text-[10px] px-1.5 py-0.5 rounded bg-yellow-500/20 text-yellow-300 border border-yellow-500/30">
@@ -75,7 +75,7 @@ export const Navbar = () => {
               <button
                 onClick={logout}
                 title="Log out"
-                className="p-2 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors"
+                className="p-2 rounded-lg text-slate-400 hover:text-cyan-400 hover:bg-cyan-500/10 transition-colors"
               >
                 <LogOut className="w-4 h-4" />
               </button>
@@ -90,7 +90,7 @@ export const Navbar = () => {
               </Link>
               <Link
                 to="/register"
-                className="px-3 sm:px-4 py-2 text-sm font-medium text-white bg-gradient-to-r from-rose-600 to-rose-500 hover:from-rose-500 hover:to-rose-400 rounded-lg shadow-md shadow-rose-600/20 transition-all hover:scale-105"
+                className="px-3 sm:px-4 py-2 text-sm font-medium text-white bg-gradient-to-r from-cyan-600 to-teal-500 hover:from-cyan-500 hover:to-teal-400 rounded-lg shadow-md shadow-cyan-600/20 transition-all hover:scale-105"
               >
                 Register
               </Link>

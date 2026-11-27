@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Trophy, RefreshCw, BarChart2, Flame, HeartCrack, Award } from 'lucide-react';
+import { Trophy, RefreshCw, BarChart2, Flame, Fish, Anchor } from 'lucide-react';
 
 export const GameOverModal = ({ gameState, onPlayAgain }) => {
   if (!gameState || gameState.status !== 'completed') return null;
@@ -8,21 +8,21 @@ export const GameOverModal = ({ gameState, onPlayAgain }) => {
   const isVictory = gameState.lives > 0;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fadeIn">
-      <div className="w-full max-w-md p-6 sm:p-8 rounded-2xl glass-panel-glow border-2 border-rose-500/50 text-center space-y-6 shadow-2xl">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-fadeIn">
+      <div className="w-full max-w-md p-6 sm:p-8 rounded-2xl glass-panel-glow border-2 border-cyan-500/50 text-center space-y-6 shadow-2xl">
         {/* Header Icon */}
         <div className="flex justify-center">
           <div
             className={`w-20 h-20 rounded-2xl flex items-center justify-center shadow-lg ${
               isVictory
                 ? 'bg-amber-500/20 border border-amber-500/40 text-amber-400 shadow-amber-500/20'
-                : 'bg-rose-500/20 border border-rose-500/40 text-rose-400 shadow-rose-500/20'
+                : 'bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 shadow-cyan-500/20'
             }`}
           >
             {isVictory ? (
               <Trophy className="w-10 h-10 animate-bounce" />
             ) : (
-              <HeartCrack className="w-10 h-10 animate-pulse" />
+              <Anchor className="w-10 h-10 animate-pulse" />
             )}
           </div>
         </div>
@@ -30,12 +30,12 @@ export const GameOverModal = ({ gameState, onPlayAgain }) => {
         {/* Title */}
         <div className="space-y-1">
           <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-            {isVictory ? 'MISSION ACCOMPLISHED!' : 'GAME OVER'}
+            {isVictory ? 'EXPEDITION COMPLETE!' : 'EXPEDITION OVER'}
           </h2>
           <p className="text-xs sm:text-sm text-slate-400">
             {isVictory
-              ? 'Incredible! You conquered all 10 rounds of the Heart Matrix.'
-              : 'You ran out of lives. Better luck next run!'}
+              ? 'Outstanding navigation! You solved all 10 rounds of the Fish Game Matrix.'
+              : 'You ran out of lives in the deep sea. Better luck on the next dive!'}
           </p>
         </div>
 
@@ -66,7 +66,7 @@ export const GameOverModal = ({ gameState, onPlayAgain }) => {
             </div>
             <div>
               <span className="text-slate-400 block text-[10px] uppercase">Level</span>
-              <span className="font-bold text-rose-400">Lv.{gameState.level}</span>
+              <span className="font-bold text-cyan-400">Lv.{gameState.level}</span>
             </div>
           </div>
         </div>
@@ -75,10 +75,10 @@ export const GameOverModal = ({ gameState, onPlayAgain }) => {
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
           <button
             onClick={onPlayAgain}
-            className="flex-1 flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-bold text-white bg-gradient-to-r from-rose-600 to-rose-500 hover:from-rose-500 hover:to-rose-400 shadow-lg shadow-rose-600/30 transition-all hover:scale-105"
+            className="flex-1 flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-bold text-white bg-gradient-to-r from-cyan-600 via-teal-500 to-sky-500 hover:from-cyan-500 hover:to-sky-400 shadow-lg shadow-cyan-600/30 transition-all hover:scale-105"
           >
             <RefreshCw className="w-4 h-4" />
-            <span>Play Again</span>
+            <span>Dive Again</span>
           </button>
 
           <Link

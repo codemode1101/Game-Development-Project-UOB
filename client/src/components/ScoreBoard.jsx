@@ -7,7 +7,7 @@ export const ScoreBoard = ({ score = 0, currentRound = 1, maxRounds = 10, level 
       {/* Score */}
       <div className="glass-panel p-2.5 sm:p-3 rounded-xl flex flex-col items-center justify-center text-center">
         <span className="text-[10px] sm:text-xs font-semibold uppercase text-slate-400 tracking-wider flex items-center gap-1">
-          <Award className="w-3 h-3 text-rose-400" />
+          <Award className="w-3 h-3 text-cyan-400" />
           Score
         </span>
         <span className="text-lg sm:text-2xl font-black text-white font-mono tracking-tight mt-0.5">
@@ -20,7 +20,7 @@ export const ScoreBoard = ({ score = 0, currentRound = 1, maxRounds = 10, level 
         <span className="text-[10px] sm:text-xs font-semibold uppercase text-slate-400 tracking-wider">
           Round
         </span>
-        <span className="text-lg sm:text-2xl font-black text-rose-400 font-mono tracking-tight mt-0.5">
+        <span className="text-lg sm:text-2xl font-black text-cyan-400 font-mono tracking-tight mt-0.5">
           {currentRound}<span className="text-xs text-slate-500 font-normal">/{maxRounds}</span>
         </span>
       </div>

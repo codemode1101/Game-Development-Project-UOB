@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { leaderboardApi } from '../api/leaderboardApi';
 import { useAuth } from '../hooks/useAuth';
-import { User, Award, Flame, Zap, History, Calendar, CheckCircle2, Loader2 } from 'lucide-react';
+import { User, Award, Flame, Zap, History, Calendar, CheckCircle2, Loader2, Fish, Compass } from 'lucide-react';
 
 export const Profile = () => {
   const { user } = useAuth();
@@ -30,9 +30,9 @@ export const Profile = () => {
   return (
     <div className="max-w-5xl mx-auto px-4 py-8 space-y-8">
       {/* Profile Header Card */}
-      <div className="glass-panel-glow p-6 sm:p-8 rounded-2xl border border-rose-500/30 flex flex-col sm:flex-row items-center sm:items-start gap-6">
-        <div className="w-20 h-20 rounded-2xl bg-gradient-to-tr from-purple-600 to-rose-500 flex items-center justify-center text-white shadow-xl shadow-purple-600/30 shrink-0">
-          <User className="w-10 h-10" />
+      <div className="glass-panel-glow p-6 sm:p-8 rounded-2xl border border-cyan-500/30 flex flex-col sm:flex-row items-center sm:items-start gap-6">
+        <div className="w-20 h-20 rounded-2xl bg-gradient-to-tr from-cyan-600 via-teal-500 to-sky-400 flex items-center justify-center text-white shadow-xl shadow-cyan-600/30 shrink-0">
+          <Fish className="w-10 h-10" />
         </div>
 
         <div className="space-y-2 text-center sm:text-left flex-1">
@@ -56,8 +56,8 @@ export const Profile = () => {
           </p>
 
           <p className="text-xs text-slate-500 flex items-center justify-center sm:justify-start gap-1 font-mono">
-            <Calendar className="w-3.5 h-3.5" />
-            Active operative in Heart Hunter Matrix
+            <Compass className="w-3.5 h-3.5 text-cyan-400" />
+            Active diver in Fish Hunter Matrix
           </p>
         </div>
       </div>
@@ -76,7 +76,7 @@ export const Profile = () => {
 
         <div className="glass-panel p-4 rounded-xl space-y-1">
           <span className="text-[11px] font-semibold uppercase text-slate-400 flex items-center gap-1.5">
-            <Zap className="w-3.5 h-3.5 text-rose-400" />
+            <Zap className="w-3.5 h-3.5 text-cyan-400" />
             Total Points
           </span>
           <div className="text-2xl sm:text-3xl font-black text-white font-mono">
@@ -86,7 +86,7 @@ export const Profile = () => {
 
         <div className="glass-panel p-4 rounded-xl space-y-1">
           <span className="text-[11px] font-semibold uppercase text-slate-400 flex items-center gap-1.5">
-            <History className="w-3.5 h-3.5 text-purple-400" />
+            <History className="w-3.5 h-3.5 text-teal-400" />
             Games Played
           </span>
           <div className="text-2xl sm:text-3xl font-black text-white font-mono">
@@ -108,19 +108,19 @@ export const Profile = () => {
       {/* Game History Table */}
       <div className="space-y-4">
         <div className="flex items-center gap-2">
-          <History className="w-5 h-5 text-rose-400" />
+          <History className="w-5 h-5 text-cyan-400" />
           <h2 className="text-xl font-bold text-white">Match History</h2>
         </div>
 
         <div className="glass-panel rounded-2xl overflow-hidden border border-slate-800">
           {loading ? (
             <div className="p-8 flex items-center justify-center space-y-2 text-slate-400">
-              <Loader2 className="w-6 h-6 animate-spin text-rose-500 mr-2" />
+              <Loader2 className="w-6 h-6 animate-spin text-cyan-500 mr-2" />
               <span>Loading past records...</span>
             </div>
           ) : history.length === 0 ? (
             <div className="p-8 text-center text-slate-400 text-sm">
-              No match runs completed yet. Jump into the arena!
+              No match runs completed yet. Jump into the ocean arena!
             </div>
           ) : (
             <div className="overflow-x-auto">
@@ -141,7 +141,7 @@ export const Profile = () => {
                       <td className="py-3.5 px-4 sm:px-6 text-xs text-slate-400 font-mono">
                         {new Date(game.playedAt).toLocaleDateString()}
                       </td>
-                      <td className="py-3.5 px-4 text-right font-mono font-bold text-rose-400">
+                      <td className="py-3.5 px-4 text-right font-mono font-bold text-cyan-400">
                         {game.points.toLocaleString()}
                       </td>
                       <td className="py-3.5 px-4 text-center text-xs text-slate-300">

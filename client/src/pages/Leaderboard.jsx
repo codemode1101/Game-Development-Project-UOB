@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { leaderboardApi } from '../api/leaderboardApi';
 import { useSocket } from '../hooks/useSocket';
 import { useAuth } from '../hooks/useAuth';
-import { Trophy, Flame, Zap, Radio, RefreshCw, Medal, Calendar, Award, Loader2 } from 'lucide-react';
+import { Trophy, Flame, Zap, Radio, RefreshCw, Medal, Calendar, Award, Loader2, Waves, Fish } from 'lucide-react';
 
 export const Leaderboard = () => {
   const { user } = useAuth();
@@ -72,12 +72,12 @@ export const Leaderboard = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-semibold mb-2">
-            <Trophy className="w-3.5 h-3.5" />
-            Hall of Fame
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-semibold mb-2">
+            <Trophy className="w-3.5 h-3.5 text-amber-400" />
+            Oceanic Hall of Fame
           </div>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-white">
-            Global Leaderboard
+            Global Deep Sea Leaderboard
           </h1>
           <p className="text-xs sm:text-sm text-slate-400">
             Real-time rankings powered by Socket.io event-driven broadcasts
@@ -109,9 +109,9 @@ export const Leaderboard = () => {
 
       {/* Real-time Activity Feed / Ticker */}
       {activityFeed.length > 0 && (
-        <div className="glass-panel p-3 rounded-xl border border-rose-500/20 text-xs flex items-center gap-3 overflow-hidden">
-          <span className="shrink-0 font-bold uppercase tracking-wider text-rose-400 flex items-center gap-1 font-mono">
-            <Zap className="w-3 h-3" /> Live Feed:
+        <div className="glass-panel p-3 rounded-xl border border-cyan-500/20 text-xs flex items-center gap-3 overflow-hidden">
+          <span className="shrink-0 font-bold uppercase tracking-wider text-cyan-400 flex items-center gap-1 font-mono">
+            <Zap className="w-3 h-3" /> Ocean Feed:
           </span>
           <div className="truncate text-slate-300 font-medium">
             {activityFeed[0].message}
@@ -123,7 +123,7 @@ export const Leaderboard = () => {
       <div className="glass-panel-glow rounded-2xl overflow-hidden border border-slate-800">
         {loading ? (
           <div className="p-12 flex flex-col items-center justify-center space-y-3 text-slate-400">
-            <Loader2 className="w-8 h-8 animate-spin text-rose-500" />
+            <Loader2 className="w-8 h-8 animate-spin text-cyan-400" />
             <p className="text-sm font-mono">FETCHING LIVE SCORES...</p>
           </div>
         ) : error ? (
@@ -131,7 +131,7 @@ export const Leaderboard = () => {
             <p className="font-semibold">{error}</p>
             <button
               onClick={fetchScores}
-              className="text-xs text-rose-300 underline"
+              className="text-xs text-cyan-300 underline"
             >
               Retry
             </button>
@@ -140,10 +140,10 @@ export const Leaderboard = () => {
           <div className="p-12 text-center text-slate-400 space-y-2">
             <Medal className="w-12 h-12 stroke-1 mx-auto text-slate-600" />
             <p className="text-base font-semibold text-slate-300">
-              No scores recorded yet!
+              No expeditions recorded yet!
             </p>
             <p className="text-xs text-slate-500">
-              Be the first hunter to conquer the Heart Matrix.
+              Be the first diver to conquer the Fish Game Matrix.
             </p>
           </div>
         ) : (
@@ -152,7 +152,7 @@ export const Leaderboard = () => {
               <thead className="bg-slate-900/80 text-[11px] uppercase tracking-wider text-slate-400 border-b border-slate-800">
                 <tr>
                   <th className="py-3.5 px-4 sm:px-6">Rank</th>
-                  <th className="py-3.5 px-4">Hunter</th>
+                  <th className="py-3.5 px-4">Operative</th>
                   <th className="py-3.5 px-4 text-right">Score</th>
                   <th className="py-3.5 px-4 text-center">Max Streak</th>
                   <th className="py-3.5 px-4 text-center">Accuracy</th>
@@ -167,7 +167,7 @@ export const Leaderboard = () => {
                       key={`${entry.userId}-${entry.rank}`}
                       className={`transition-colors ${
                         isCurrentUser
-                          ? 'bg-rose-950/20 hover:bg-rose-950/30 font-semibold'
+                          ? 'bg-cyan-950/30 hover:bg-cyan-950/40 font-semibold'
                           : 'hover:bg-slate-800/40'
                       }`}
                     >
@@ -182,14 +182,14 @@ export const Leaderboard = () => {
                             {entry.username}
                           </span>
                           {isCurrentUser && (
-                            <span className="text-[10px] px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30">
+                            <span className="text-[10px] px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
                               YOU
                             </span>
                           )}
                         </div>
                       </td>
                       <td className="py-4 px-4 text-right">
-                        <span className="font-mono text-base font-black text-rose-400">
+                        <span className="font-mono text-base font-black text-cyan-400">
                           {entry.points?.toLocaleString()}
                         </span>
                       </td>
