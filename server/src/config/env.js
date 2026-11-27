@@ -8,9 +8,9 @@ const config = {
   nodeEnv: process.env.NODE_ENV || 'development',
   clientUrl: process.env.CLIENT_URL || 'http://localhost:5173',
   mongoUri: process.env.MONGODB_URI || '',
-  jwtSecret: process.env.JWT_SECRET || 'heart_hunter_super_secure_jwt_secret_key_2026',
+  jwtSecret: process.env.JWT_SECRET || 'fish_hunter_super_secure_jwt_secret_key_2026',
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '7d',
-  heartApiUrl: process.env.HEART_API_URL || 'https://marcconrad.com/uob/heart/api.php',
+  fishApiUrl: process.env.FISH_API_URL || 'https://marcconrad.com/uob/fish/api.php',
 };
 
 module.exports = config;
