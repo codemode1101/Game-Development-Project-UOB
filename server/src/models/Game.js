@@ -14,7 +14,7 @@ const roundSchema = new mongoose.Schema({
     type: Number,
     required: true,
   },
-  carrots: {
+  chest: {
     type: Number,
     default: 0,
   },
