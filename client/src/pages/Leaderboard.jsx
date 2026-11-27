@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { leaderboardApi } from '../api/leaderboardApi';
 import { useSocket } from '../hooks/useSocket';
 import { useAuth } from '../hooks/useAuth';
-import { Trophy, Flame, Zap, Radio, RefreshCw, Medal, Calendar, Award, Loader2, Waves, Fish } from 'lucide-react';
+import { Trophy, Flame, Zap, Radio, RefreshCw, Medal, Calendar, Award, Loader2, Waves, Fish, Crown } from 'lucide-react';
 
 export const Leaderboard = () => {
   const { user } = useAuth();
@@ -42,20 +42,20 @@ export const Leaderboard = () => {
     switch (rank) {
       case 1:
         return (
-          <div className="w-8 h-8 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-400 flex items-center justify-center font-bold text-sm shadow-sm shadow-amber-500/30">
-            🥇
+          <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-amber-500 to-yellow-300 border border-yellow-200 text-slate-950 flex items-center justify-center font-bold text-sm shadow-md shadow-amber-500/40 animate-pulse">
+            <Crown className="w-4 h-4 fill-current text-slate-950" />
           </div>
         );
       case 2:
         return (
-          <div className="w-8 h-8 rounded-full bg-slate-300/20 border border-slate-300/40 text-slate-200 flex items-center justify-center font-bold text-sm">
-            🥈
+          <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-slate-300 to-slate-100 border border-white text-slate-950 flex items-center justify-center font-bold text-sm shadow-md shadow-slate-300/30">
+            <Medal className="w-4 h-4 text-slate-950 fill-current" />
           </div>
         );
       case 3:
         return (
-          <div className="w-8 h-8 rounded-full bg-amber-800/20 border border-amber-700/40 text-amber-600 flex items-center justify-center font-bold text-sm">
-            🥉
+          <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-amber-700 to-amber-500 border border-amber-400 text-amber-100 flex items-center justify-center font-bold text-sm shadow-md shadow-amber-700/30">
+            <Award className="w-4 h-4 text-amber-100 fill-current" />
           </div>
         );
       default:
