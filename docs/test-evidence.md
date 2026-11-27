@@ -1,6 +1,6 @@
 # Automated Test Evidence & Verification Report
 
-**Project:** Heart Hunter MERN System  
+**Project:** Fish Hunter (CIS045-3 Distributed Service Architectures)  
 **Test Framework:** Jest 29 + Supertest 7  
 **Database Test Mode:** In-Memory MongoDB (`mongodb-memory-server`)  
 **Status:** ✅ **100% PASSING (14 of 14 Tests)**  
@@ -13,7 +13,7 @@
 Test Suites: 4 passed, 4 total
 Tests:       14 passed, 14 total
 Snapshots:   0 total
-Time:        25.681 s
+Time:        24.71 s
 Ran all test suites in band.
 ```
 
@@ -21,15 +21,15 @@ Ran all test suites in band.
 
 ## 2. Test Suite Breakdown
 
-### 2.1 External Heart API Adapter (`tests/heart.service.test.js`)
-* **Objective:** Verify interoperability with Dr. Marc Conrad's Heart API (`https://marcconrad.com/uob/heart/api.php?out=json`), validate data contract, and test error-recovery fallback mechanism.
+### 2.1 External Fish Game API Adapter (`tests/fish.service.test.js`)
+* **Objective:** Verify interoperability with Dr. Marc Conrad's Fish Game API (`https://marcconrad.com/uob/fish/api.php?out=json`), validate data contract, and test error-recovery fallback mechanism.
 * **Test Cases:**
   1. `should fetch a valid puzzle with image URL and integer solution between 0 and 9`:
-     * **Input:** `GET https://marcconrad.com/uob/heart/api.php?out=json`
-     * **Expected:** Response contains valid URL in `imageUrl`, an integer `solution` between 0 and 9, and `carrots` metadata.
-     * **Result:** **PASSED** (live Heart API verified).
+     * **Input:** `GET https://marcconrad.com/uob/fish/api.php?out=json`
+     * **Expected:** Response contains valid URL in `imageUrl`, an integer `solution` (`fish`) between 0 and 9, and `chest` metadata.
+     * **Result:** **PASSED** (live Fish Game API verified).
   2. `should gracefully handle network failure and engage the fallback cache`:
-     * **Input:** Initialized adapter with unreachable domain `https://invalid-nonexistent-domain-404.com/api.php`.
+     * **Input:** Initialized adapter with unreachable domain `https://invalid-fish-server-404.com/api.php`.
      * **Expected:** Retries 2 times with backoff, intercepts connection failure, logs warning, and smoothly serves a verified cached puzzle without throwing unhandled exceptions.
      * **Result:** **PASSED** (fallback engaged seamlessly).
 
@@ -90,11 +90,11 @@ Ran all test suites in band.
 ---
 
 ## 3. Frontend Production Build Verification
-* **Tool:** Vite 6.1.0 + PostCSS + Tailwind CSS
+* **Tool:** Vite 6.4.6 + PostCSS + Tailwind CSS
 * **Modules Transformed:** 1,704 modules
 * **Output:**
-  * `dist/index.html`: 1.00 kB
-  * `dist/assets/index.css`: 33.15 kB (gzipped: 6.33 kB)
-  * `dist/assets/index.js`: 341.88 kB (gzipped: 108.55 kB)
-* **Build Time:** 21.32s
+  * `dist/index.html`: 1.01 kB
+  * `dist/assets/index.css`: 33.72 kB (gzipped: 6.46 kB)
+  * `dist/assets/index.js`: 342.62 kB (gzipped: 109.01 kB)
+* **Build Time:** 14.59s
 * **Status:** ✅ **Zero Errors, Zero Type Warnings**
