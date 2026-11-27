@@ -8,6 +8,7 @@ import { ScoreBoard } from '../components/ScoreBoard';
 import { LivesDisplay } from '../components/LivesDisplay';
 import { StreakBadge } from '../components/StreakBadge';
 import { GameOverModal } from '../components/GameOverModal';
+import { CyberLoader } from '../components/CyberLoader';
 import { Play as PlayIcon, AlertCircle, CheckCircle, XCircle, Clock, Loader2, Fish, Sparkles } from 'lucide-react';
 import { audioManager } from '../utils/audio';
 
@@ -90,6 +91,19 @@ export const Play = () => {
       console.warn('Hint request error:', err.message);
     }
   };
+
+  // If loading session on mount, show the cyber radar loader
+  if (loading && !gameState) {
+    return (
+      <div className="min-h-[75vh] flex items-center justify-center px-4">
+        <CyberLoader
+          size="lg"
+          message="INITIALIZING FISH HUNTER MATRIX"
+          subtext="Establishing telemetry with Dr. Marc Conrad's Fish Game API"
+        />
+      </div>
+    );
+  }
 
   // If no game is active yet, present the "Start Game" launch screen
   if (!gameState || gameState.status === 'completed') {
