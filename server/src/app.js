@@ -9,6 +9,7 @@ const gameRoutes = require('./routes/game.routes');
 const leaderboardRoutes = require('./routes/leaderboard.routes');
 const userRoutes = require('./routes/user.routes');
 const adminRoutes = require('./routes/admin.routes');
+const musicRoutes = require('./routes/music.routes');
 const errorHandler = require('./middleware/errorHandler');
 
 const app = express();
@@ -37,13 +38,13 @@ app.use(
       return callback(new Error('CORS policy does not allow access from specified origin'), false);
     },
     credentials: true,
-    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With'],
   })
 );
 
-// Parse JSON request bodies
-app.use(express.json());
+// Parse JSON request bodies (15mb limit for admin audio track uploads)
+app.use(express.json({ limit: '15mb' }));
 
 // Parse cookie headers for JWT token
 app.use(cookieParser());
@@ -64,6 +65,7 @@ app.use('/api/game', gameRoutes);
 app.use('/api/leaderboard', leaderboardRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/music', musicRoutes);
 
 // 404 handler for unknown endpoints
 app.use((req, res, next) => {

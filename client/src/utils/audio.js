@@ -4,6 +4,8 @@ let isMuted = typeof window !== 'undefined' && localStorage.getItem('fish_hunter
 let bgmTimer = null;
 let bgmStep = 0;
 let isBgmPlaying = false;
+let customAudioEl = null;
+let customTrackInfo = null;
 
 const getAudioContext = () => {
   if (!audioCtx && typeof window !== 'undefined') {
@@ -92,17 +94,53 @@ if (typeof window !== 'undefined') {
 export const audioManager = {
   isMuted: () => isMuted,
   isBgmPlaying: () => isBgmPlaying && !isMuted,
+  getCustomTrack: () => customTrackInfo,
+
+  setCustomTrack: (track) => {
+    // Stop current playback cleanly
+    const wasPlaying = isBgmPlaying;
+    audioManager.stopBgm();
+    if (customAudioEl) {
+      customAudioEl.pause();
+      customAudioEl.src = '';
+      customAudioEl = null;
+    }
+
+    if (track && track.dataUrl) {
+      customTrackInfo = { _id: track._id, title: track.title };
+      if (typeof Audio !== 'undefined') {
+        customAudioEl = new Audio(track.dataUrl);
+        customAudioEl.loop = true;
+        customAudioEl.volume = 0.38;
+      }
+    } else {
+      customTrackInfo = null;
+    }
+
+    if (!isMuted && wasPlaying) {
+      audioManager.startBgm();
+    }
+  },
 
   startBgm: () => {
     if (isMuted || isBgmPlaying) return;
-    getAudioContext();
     isBgmPlaying = true;
+    if (customAudioEl) {
+      customAudioEl.play().catch(() => {
+        isBgmPlaying = false;
+      });
+      return;
+    }
+    getAudioContext();
     tickBgm();
     bgmTimer = setInterval(tickBgm, 360); // Gentle 166 BPM eighth-note ocean flow
   },
 
   stopBgm: () => {
     isBgmPlaying = false;
+    if (customAudioEl) {
+      customAudioEl.pause();
+    }
     if (bgmTimer) {
       clearInterval(bgmTimer);
       bgmTimer = null;

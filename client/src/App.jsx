@@ -1,5 +1,7 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
+import { adminApi } from './api/adminApi';
+import { audioManager } from './utils/audio';
 import { Navbar } from './components/Navbar';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { AdminRoute } from './components/AdminRoute';
@@ -13,11 +15,24 @@ import { AdminDashboard } from './pages/AdminDashboard';
 import { GalacticBackground } from './components/GalacticBackground';
 import { NemoBackground } from './components/NemoBackground';
 import { PageTransitionLoader } from './components/PageTransitionLoader';
+import { CursorEffect } from './components/CursorEffect';
 
 function App() {
+  useEffect(() => {
+    adminApi
+      .getActiveMusic()
+      .then((res) => {
+        if (res?.success && res.track) {
+          audioManager.setCustomTrack(res.track);
+        }
+      })
+      .catch(() => {});
+  }, []);
+
   return (
     <div className="min-h-screen flex flex-col bg-[#010d1a] text-slate-100 relative">
       <PageTransitionLoader />
+      <CursorEffect />
       <NemoBackground />
       {/* Keep GalacticBackground import but use Nemo */}
       <Navbar />
