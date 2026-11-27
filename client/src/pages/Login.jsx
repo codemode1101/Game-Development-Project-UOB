@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
-import { Fish, Lock, User, AlertCircle, ArrowRight, Zap, Loader2, ShieldCheck } from 'lucide-react';
+import { Fish, Lock, User, AlertCircle, ArrowRight, Zap, Loader2, ShieldCheck, Key } from 'lucide-react';
 
 export const Login = () => {
   const [activeTab, setActiveTab] = useState('player'); // 'player' | 'admin'
@@ -99,6 +99,20 @@ export const Login = () => {
               ? 'Enter administrative credentials for privileged telemetry & RBAC oversight'
               : 'Sign in to your Fish Hunter profile to record and track your ocean rankings'}
           </p>
+
+          {activeTab === 'admin' && (
+            <button
+              type="button"
+              onClick={() => {
+                setUsernameOrEmail('admin');
+                setPassword('Admin123!');
+              }}
+              className="mt-2 px-3 py-1.5 rounded-lg bg-cyan-950/60 border border-cyan-500/40 text-cyan-300 hover:bg-cyan-900/60 text-xs font-mono transition-all flex items-center justify-center gap-1.5 mx-auto"
+            >
+              <Key className="w-3 h-3 text-cyan-400" />
+              <span>Fill Admin Credentials (admin / Admin123!)</span>
+            </button>
+          )}
         </div>
 
         {/* Error Alert */}

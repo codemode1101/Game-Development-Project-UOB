@@ -41,12 +41,13 @@ export const PageTransitionLoader = () => {
     return null;
   }
 
-  // Dynamic telemetry status line based on progress
+  // Star Wars hyperspace boot sequence messages
   const getStatusText = () => {
-    if (progress < 25) return 'CALIBRATING DEEP-SEA TELEMETRY...';
-    if (progress < 55) return 'SYNCHRONIZING WITH UOB FISH GAME API...';
-    if (progress < 85) return 'ESTABLISHING SECURE HTTPONLY SESSION...';
-    return 'SUB-AQUATIC SYSTEMS READY. DIVING IN...';
+    if (progress < 20) return 'INITIALIZING GALACTIC HYPERSPACE DRIVE...';
+    if (progress < 45) return 'SYNCHRONIZING WITH REBEL ALLIANCE SERVERS...';
+    if (progress < 70) return 'ENGAGING LIGHTSPEED COORDINATES...';
+    if (progress < 90) return 'CLOAKING DEVICE: ACTIVE — BYPASSING IMPERIAL FIREWALL...';
+    return 'MAY THE FORCE BE WITH YOU...';
   };
 
   return (
@@ -55,9 +56,12 @@ export const PageTransitionLoader = () => {
         progress >= 100 ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
     >
-      {/* Background Cyber Marine Grid & Ambient Light Pools */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,#06b6d415_0%,transparent_70%)]" />
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#06b6d408_1px,transparent_1px),linear-gradient(to_bottom,#06b6d408_1px,transparent_1px)] bg-[size:3rem_3rem]" />
+      {/* Star Wars galactic grid & nebula ambient */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,#ffe81f0a_0%,#22d3ee08_40%,transparent_70%)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffe81f06_1px,transparent_1px),linear-gradient(to_bottom,#ffe81f06_1px,transparent_1px)] bg-[size:3rem_3rem]" />
+      {/* Lightsaber ambient pools */}
+      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-cyan-600/10 rounded-full blur-[120px]" />
+      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-amber-500/8 rounded-full blur-[120px]" />
 
       {/* Main Sonar Gyroscope & Floating Core */}
       <div className="relative w-36 h-36 sm:w-44 sm:h-44 flex items-center justify-center mb-8">
@@ -73,10 +77,10 @@ export const PageTransitionLoader = () => {
         {/* Inner Counter Ring */}
         <div className="absolute w-20 h-20 sm:w-24 sm:h-24 rounded-full border border-teal-400/50 border-l-transparent animate-[spin_4s_linear_infinite]" />
 
-        {/* Center Holographic Core with Fish Emblem */}
-        <div className="relative w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-tr from-cyan-600 via-teal-500 to-sky-400 flex items-center justify-center shadow-xl shadow-cyan-500/50 border border-white/20">
-          <Fish className="w-8 h-8 sm:w-10 sm:h-10 text-white fill-current animate-pulse" />
-          <div className="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-emerald-400 border-2 border-slate-900 animate-ping" />
+        {/* Center Holographic Core — Star Wars Death Star style */}
+        <div className="relative w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-gradient-to-tr from-amber-600 via-yellow-400 to-amber-300 flex items-center justify-center shadow-xl shadow-amber-500/60 border border-white/20 animate-death-star-pulse">
+          <Fish className="w-8 h-8 sm:w-10 sm:h-10 text-slate-900 fill-current animate-pulse" />
+          <div className="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-amber-400 border-2 border-slate-900 animate-ping" />
         </div>
 
         {/* Orbiting Electronic Satellite Particles */}
@@ -91,31 +95,31 @@ export const PageTransitionLoader = () => {
       {/* Numerical Percentage Display */}
       <div className="text-center space-y-3 z-10 max-w-sm px-4">
         <div className="flex items-baseline justify-center space-x-1">
-          <span className="text-4xl sm:text-5xl font-black font-mono tracking-tight bg-gradient-to-r from-white via-cyan-200 to-cyan-400 bg-clip-text text-transparent text-glow">
+          <span className="text-4xl sm:text-5xl font-black font-mono tracking-tight bg-gradient-to-r from-amber-200 via-yellow-100 to-amber-400 bg-clip-text text-transparent animate-lightsaber-glow">
             {progress < 10 ? `0${progress}` : progress}
           </span>
-          <span className="text-lg font-bold text-cyan-400 font-mono">%</span>
+          <span className="text-lg font-bold text-amber-400 font-mono">%</span>
         </div>
 
-        {/* Glowing Progress Track */}
-        <div className="w-64 sm:w-72 h-2 bg-slate-900/90 rounded-full overflow-hidden border border-cyan-500/40 p-[1px] shadow-[0_0_15px_rgba(6,182,212,0.3)] mx-auto relative">
+        {/* Galactic Hyperspace Progress Track */}
+        <div className="w-64 sm:w-72 h-2 bg-slate-900/90 rounded-full overflow-hidden border border-amber-500/40 p-[1px] shadow-[0_0_15px_rgba(255,232,31,0.25)] mx-auto relative">
           <div
-            className="h-full bg-gradient-to-r from-cyan-500 via-teal-400 to-sky-300 rounded-full transition-all duration-75 shadow-[0_0_10px_#22d3ee]"
+            className="h-full bg-gradient-to-r from-amber-500 via-yellow-300 to-amber-400 rounded-full transition-all duration-75 shadow-[0_0_10px_#ffe81f]"
             style={{ width: `${progress}%` }}
           />
         </div>
 
-        {/* Real-time Sub-aquatic Telemetry Subtext */}
+        {/* Star Wars Boot Sequence Telemetry */}
         <div className="h-6 flex items-center justify-center">
-          <p className="text-xs font-mono tracking-widest text-cyan-300 uppercase flex items-center gap-2">
-            <Cpu className="w-3.5 h-3.5 text-cyan-400 animate-spin" />
+          <p className="text-xs font-mono tracking-widest text-amber-300 uppercase flex items-center gap-2">
+            <Cpu className="w-3.5 h-3.5 text-amber-400 animate-spin" />
             <span>{getStatusText()}</span>
           </p>
         </div>
 
-        {/* Academic Coursework Sub-label */}
+        {/* Academic Sub-label */}
         <p className="text-[11px] font-mono text-slate-500 pt-3 border-t border-slate-800/80">
-          UOB &bull; CIS045-3 DISTRIBUTED ARCHITECTURES
+          REBEL FLEET &bull; UOB CIS045-3 &bull; GALACTIC FISH PROTOCOL
         </p>
       </div>
     </div>

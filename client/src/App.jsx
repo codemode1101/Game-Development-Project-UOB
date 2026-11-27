@@ -10,14 +10,14 @@ import { Play } from './pages/Play';
 import { Leaderboard } from './pages/Leaderboard';
 import { Profile } from './pages/Profile';
 import { AdminDashboard } from './pages/AdminDashboard';
-import { CyberBackground } from './components/CyberBackground';
+import { GalacticBackground } from './components/GalacticBackground';
 import { PageTransitionLoader } from './components/PageTransitionLoader';
 
 function App() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#050b14] text-slate-100 relative">
+    <div className="min-h-screen flex flex-col bg-[#020617] text-slate-100 relative">
       <PageTransitionLoader />
-      <CyberBackground />
+      <GalacticBackground />
       <Navbar />
       <main className="flex-1 relative z-10">
         <Routes>
