@@ -10,12 +10,14 @@ import { Play } from './pages/Play';
 import { Leaderboard } from './pages/Leaderboard';
 import { Profile } from './pages/Profile';
 import { AdminDashboard } from './pages/AdminDashboard';
+import { CyberBackground } from './components/CyberBackground';
 
 function App() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#050b14] text-slate-100">
+    <div className="min-h-screen flex flex-col bg-[#050b14] text-slate-100 relative">
+      <CyberBackground />
       <Navbar />
-      <main className="flex-1">
+      <main className="flex-1 relative z-10">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/login" element={<Login />} />

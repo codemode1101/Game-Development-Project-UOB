@@ -13,6 +13,81 @@
   font-family: 'Press Start 2P', monospace;
 }
 
+/* Ambient Floating Bubble Keyframes */
+@keyframes bubbleRise {
+  0% {
+    transform: translateY(0) scale(0.85);
+    opacity: 0.1;
+  }
+  20% {
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateY(-50vh) translateX(15px) scale(1.05);
+  }
+  80% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translateY(-110vh) translateX(-10px) scale(1.15);
+    opacity: 0;
+  }
+}
+
+.animate-bubble {
+  animation: bubbleRise linear infinite;
+}
+
+/* Sonar Radar Scan Line */
+@keyframes sonarSweep {
+  0% {
+    top: 0%;
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 0.5;
+  }
+  100% {
+    top: 100%;
+    opacity: 0.1;
+  }
+}
+
+.sonar-scanner {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #22d3ee, #06b6d4, transparent);
+  box-shadow: 0 0 12px #22d3ee;
+  animation: sonarSweep 3.2s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Interactive Cyber Tactile Button */
+.cyber-button {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cyber-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+  transition: transform 0.6s ease;
+  pointer-events: none;
+}
+
+.cyber-button:hover::before {
+  transform: translateX(200%);
+}
+
 .glass-panel {
   background: rgba(10, 25, 47, 0.75);
   backdrop-filter: blur(16px);
