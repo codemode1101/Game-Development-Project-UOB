@@ -97,7 +97,15 @@ export const Navbar = () => {
                     : 'text-slate-300 hover:text-white hover:bg-slate-800/60'
                 }`}
               >
-                <User className="w-4 h-4 text-teal-400" />
+                {user?.avatar ? (
+                  <img
+                    src={user.avatar}
+                    alt={user.username}
+                    className="w-5 h-5 rounded-full object-cover border border-cyan-400"
+                  />
+                ) : (
+                  <User className="w-4 h-4 text-teal-400" />
+                )}
                 <span className="max-w-[100px] truncate">{user?.username}</span>
                 {user?.role === 'admin' ? (
                   <span className="text-[10px] px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 font-bold font-mono">

@@ -40,7 +40,50 @@ const getProfile = async (req, res, next) => {
   }
 };
 
+// PATCH /api/users/me/avatar
+const updateAvatar = async (req, res, next) => {
+  try {
+    const { avatar } = req.body;
+    if (typeof avatar !== 'string') {
+      return res.status(400).json({
+        success: false,
+        message: 'Invalid avatar data format',
+      });
+    }
+
+    // Protect database against oversized payloads (limit to 3MB)
+    if (avatar.length > 3 * 1024 * 1024) {
+      return res.status(400).json({
+        success: false,
+        message: 'Avatar image payload exceeds 3MB limit. Please choose a smaller image.',
+      });
+    }
+
+    const updatedUser = await User.findByIdAndUpdate(
+      req.user.id,
+      { avatar },
+      { new: true }
+    ).select('-passwordHash');
+
+    if (!updatedUser) {
+      return res.status(404).json({
+        success: false,
+        message: 'User not found',
+      });
+    }
+
+    res.json({
+      success: true,
+      message: 'Profile avatar updated successfully',
+      user: updatedUser,
+    });
+  } catch (err) {
+    next(err);
+  }
+};
+
 module.exports = {
   getHistory,
   getProfile,
+  updateAvatar,
 };

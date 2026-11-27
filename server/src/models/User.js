@@ -44,6 +44,10 @@ const userSchema = new mongoose.Schema(
       enum: ['user', 'admin'],
       default: 'user',
     },
+    avatar: {
+      type: String,
+      default: '',
+    },
     isGuest: {
       type: Boolean,
       default: false,

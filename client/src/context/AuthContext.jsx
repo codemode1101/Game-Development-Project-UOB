@@ -87,6 +87,19 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
+  const updateAvatar = async (avatarData) => {
+    try {
+      const res = await authApi.updateAvatar(avatarData);
+      if (res?.success && res?.user) {
+        setUser(res.user);
+      }
+      return res;
+    } catch (err) {
+      console.error('Update avatar error:', err.message);
+      throw err;
+    }
+  };
+
   const value = {
     user,
     loading,
@@ -98,6 +111,7 @@ export const AuthProvider = ({ children }) => {
     loginAsGuest,
     logout,
     refreshUser,
+    updateAvatar,
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

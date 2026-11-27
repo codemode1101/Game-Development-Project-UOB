@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { leaderboardApi } from '../api/leaderboardApi';
 import { useAuth } from '../hooks/useAuth';
-import { User, Award, Flame, Zap, History, Calendar, CheckCircle2, Loader2, Fish, Compass } from 'lucide-react';
+import { User, Award, Flame, Zap, History, Calendar, CheckCircle2, Loader2, Fish, Compass, Camera } from 'lucide-react';
+import { AvatarUpload } from '../components/AvatarUpload';
 
 export const Profile = () => {
   const { user } = useAuth();
@@ -31,8 +32,16 @@ export const Profile = () => {
     <div className="max-w-5xl mx-auto px-4 py-8 space-y-8">
       {/* Profile Header Card */}
       <div className="glass-panel-glow p-6 sm:p-8 rounded-2xl border border-cyan-500/30 flex flex-col sm:flex-row items-center sm:items-start gap-6">
-        <div className="w-20 h-20 rounded-2xl bg-gradient-to-tr from-cyan-600 via-teal-500 to-sky-400 flex items-center justify-center text-white shadow-xl shadow-cyan-600/30 shrink-0">
-          <Fish className="w-10 h-10" />
+        <div className="w-20 h-20 rounded-2xl bg-gradient-to-tr from-cyan-600 via-teal-500 to-sky-400 p-0.5 shadow-xl shadow-cyan-600/30 shrink-0 overflow-hidden flex items-center justify-center">
+          {user?.avatar ? (
+            <img
+              src={user.avatar}
+              alt={user.username}
+              className="w-full h-full object-cover rounded-[14px]"
+            />
+          ) : (
+            <Fish className="w-10 h-10 text-white" />
+          )}
         </div>
 
         <div className="space-y-2 text-center sm:text-left flex-1">
@@ -61,6 +70,9 @@ export const Profile = () => {
           </p>
         </div>
       </div>
+
+      {/* Operative Avatar Customization & Presets */}
+      <AvatarUpload />
 
       {/* Career Stats Grid */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">

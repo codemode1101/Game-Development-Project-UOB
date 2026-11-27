@@ -6,4 +6,5 @@ export const authApi = {
   guestLogin: () => api.post('/auth/guest'),
   logout: () => api.post('/auth/logout'),
   getCurrentUser: () => api.get('/auth/me'),
+  updateAvatar: (avatar) => api.patch('/users/me/avatar', { avatar }),
 };

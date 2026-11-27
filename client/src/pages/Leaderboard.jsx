@@ -177,7 +177,14 @@ export const Leaderboard = () => {
                         </div>
                       </td>
                       <td className="py-4 px-4">
-                        <div className="flex items-center gap-2">
+                        <div className="flex items-center gap-2.5">
+                          <div className="w-7 h-7 rounded-lg bg-slate-800 overflow-hidden flex items-center justify-center border border-slate-700 shrink-0">
+                            {entry.avatar ? (
+                              <img src={entry.avatar} alt={entry.username} className="w-full h-full object-cover" />
+                            ) : (
+                              <span className="text-xs font-bold text-cyan-400">{entry.username?.[0]?.toUpperCase()}</span>
+                            )}
+                          </div>
                           <span className="text-white font-bold tracking-tight">
                             {entry.username}
                           </span>

@@ -256,8 +256,12 @@ export const AdminDashboard = () => {
                 return (
                   <tr key={u._id} className="hover:bg-slate-800/40 transition-colors">
                     <td className="px-6 py-4 font-medium text-white flex items-center space-x-2">
-                      <div className="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center font-bold text-cyan-400">
-                        {u.username[0]?.toUpperCase()}
+                      <div className="w-8 h-8 rounded-lg bg-slate-800 overflow-hidden flex items-center justify-center font-bold text-cyan-400 border border-slate-700">
+                        {u.avatar ? (
+                          <img src={u.avatar} alt={u.username} className="w-full h-full object-cover" />
+                        ) : (
+                          u.username[0]?.toUpperCase()
+                        )}
                       </div>
                       <div>
                         <span>{u.username}</span>
