@@ -36,26 +36,51 @@
 ::-webkit-scrollbar-thumb { background: #008ee6; border-radius: 4px; }
 ::-webkit-scrollbar-thumb:hover { background: #ff5a1f; }
 
-/* ── Glass panels tuned for vibrant reef backdrop ── */
+/* ── iPhone / iOS Liquid Glass Panels tuned for vibrant Nemo reef backdrop ── */
 .glass-panel {
-  background: rgba(0, 28, 61, 0.72);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(56, 189, 248, 0.25);
-  box-shadow: 0 8px 32px rgba(0, 15, 38, 0.35);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.14) 0%, rgba(0, 36, 78, 0.52) 100%);
+  backdrop-filter: blur(26px) saturate(180%);
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+    0 12px 36px rgba(0, 18, 45, 0.35);
 }
 
 .glass-panel-glow {
-  background: rgba(0, 28, 61, 0.82);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(56, 189, 248, 0.42);
-  box-shadow: 0 10px 36px rgba(0, 140, 255, 0.22);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.17) 0%, rgba(0, 32, 72, 0.58) 100%);
+  backdrop-filter: blur(30px) saturate(190%);
+  -webkit-backdrop-filter: blur(30px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.42),
+    inset 0 -1px 0 rgba(56, 189, 248, 0.15),
+    0 18px 48px rgba(0, 24, 64, 0.42);
+  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .glass-panel-glow:hover {
-  border-color: rgba(255, 140, 66, 0.65);
-  box-shadow: 0 12px 42px rgba(255, 90, 31, 0.25);
+  border-color: rgba(255, 255, 255, 0.45);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.55),
+    0 22px 54px rgba(0, 140, 255, 0.28);
+}
+
+/* iOS Floating Glass Pill (Navbar / Dock / Badges) */
+.ios-glass-pill {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(0, 42, 92, 0.52) 100%);
+  backdrop-filter: blur(32px) saturate(200%);
+  -webkit-backdrop-filter: blur(32px) saturate(200%);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.48),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.1),
+    0 14px 40px rgba(0, 15, 42, 0.4);
+}
+
+/* iOS Squircle Card with specular rim */
+.ios-squircle {
+  border-radius: 28px;
 }
 
 /* ── Nemo colour utilities ── */
