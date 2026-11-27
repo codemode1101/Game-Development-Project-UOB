@@ -17,7 +17,9 @@ export const PuzzleImage = ({ imageUrl, roundNumber }) => {
       </div>
 
       {/* Main Image Container */}
-      <div className="relative min-h-[220px] sm:min-h-[280px] max-h-[380px] flex items-center justify-center bg-black/40 rounded-xl overflow-hidden">
+      <div className="relative min-h-[220px] sm:min-h-[280px] max-h-[380px] flex items-center justify-center bg-black/40 rounded-xl overflow-hidden group">
+        {/* Deep Ocean Sonar Scan Animation */}
+        {loaded && !error && <div className="sonar-scanner" />}
         {!loaded && !error && (
           <div className="absolute inset-0 flex flex-col items-center justify-center space-y-3 bg-slate-900/90 text-cyan-400">
             <Loader2 className="w-8 h-8 animate-spin" />

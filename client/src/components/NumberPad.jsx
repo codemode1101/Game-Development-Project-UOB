@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { HelpCircle, Sparkles } from 'lucide-react';
+import { audioManager } from '../utils/audio';
 
 export const NumberPad = ({
   onSelectDigit,
@@ -31,6 +32,11 @@ export const NumberPad = ({
   const digitsRow2 = [4, 5, 6];
   const digitsRow3 = [7, 8, 9];
 
+  const handleDigitClick = (digit) => {
+    audioManager.playBubble();
+    onSelectDigit(digit);
+  };
+
   const renderDigitButton = (digit) => {
     const isEliminated = eliminatedDigits.includes(digit);
 
@@ -39,13 +45,13 @@ export const NumberPad = ({
         key={digit}
         type="button"
         disabled={disabled || isEliminated}
-        onClick={() => onSelectDigit(digit)}
-        className={`relative group h-14 sm:h-16 text-xl sm:text-2xl font-bold rounded-xl transition-all duration-150 flex items-center justify-center select-none active:scale-95 ${
+        onClick={() => handleDigitClick(digit)}
+        className={`relative group h-14 sm:h-16 text-xl sm:text-2xl font-bold rounded-xl cyber-button transition-all duration-150 flex items-center justify-center select-none active:scale-95 ${
           isEliminated
             ? 'bg-slate-900/40 text-slate-600 border border-slate-800 line-through cursor-not-allowed opacity-40'
             : disabled
             ? 'bg-slate-800/50 text-slate-400 border border-slate-700/50 cursor-not-allowed opacity-60'
-            : 'bg-gradient-to-b from-slate-800 to-slate-900 text-white hover:text-cyan-300 border border-slate-700 hover:border-cyan-500 shadow-md hover:shadow-cyan-500/20 hover:-translate-y-0.5'
+            : 'bg-gradient-to-b from-slate-800 via-slate-850 to-slate-900 text-white hover:text-cyan-300 border border-slate-700 hover:border-cyan-400 shadow-md hover:shadow-cyan-500/30 hover:-translate-y-0.5'
         }`}
       >
         <span>{digit}</span>
