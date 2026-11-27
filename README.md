@@ -4,7 +4,7 @@
 > **Unit:** CIS045-3 Distributed Service Architectures  
 > **Student:** Bijon  
 > **Repository:** [Bijonn/Game-Development-Project-UOB](https://github.com/Bijonn/Game-Development-Project-UOB)  
-> **Live Tests Status:** ✅ 14 / 14 Automated Integration Tests Passing  
+> **Live Tests Status:** ✅ 15 / 15 Automated Integration Tests Passing  
 
 ---
 
