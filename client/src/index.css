@@ -100,6 +100,40 @@
   backdrop-filter: blur(16px);
   border: 1px solid rgba(34, 211, 238, 0.35);
   box-shadow: 0 0 30px rgba(6, 182, 212, 0.15);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-panel-glow:hover {
+  border-color: rgba(34, 211, 238, 0.55);
+  box-shadow: 0 0 40px rgba(6, 182, 212, 0.28);
+}
+
+/* Floating Image Container Animation */
+@keyframes floatSubtle {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-float {
+  animation: floatSubtle 4.5s ease-in-out infinite;
+}
+
+/* Depth Audio Frequency Waveform */
+@keyframes waveFrequency {
+  0%, 100% {
+    height: 6px;
+  }
+  50% {
+    height: 22px;
+  }
+}
+
+.wave-bar {
+  animation: waveFrequency 1.2s ease-in-out infinite;
 }
 
 .text-glow {

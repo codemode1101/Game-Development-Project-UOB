@@ -159,6 +159,35 @@ export const Play = () => {
         <StreakBadge streak={gameState.streak} />
       </div>
 
+      {/* Ocean Depth & Marine Radar Telemetry HUD */}
+      <div className="glass-panel px-4 py-2.5 rounded-xl border border-cyan-500/25 flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
+        <div className="flex items-center space-x-2">
+          <div className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
+          <span className="text-cyan-300 font-bold uppercase">
+            {gameState.level === 1
+              ? 'Zone: Epipelagic (0-200m)'
+              : gameState.level === 2
+              ? 'Zone: Mesopelagic (200-1,000m)'
+              : 'Zone: Bathypelagic (1,000-4,000m)'}
+          </span>
+        </div>
+
+        {/* Dynamic Sonar Waveform Spectrum */}
+        <div className="flex items-center space-x-1">
+          <span className="text-[10px] text-slate-500 uppercase mr-1">Sonar:</span>
+          <div className="w-1 bg-cyan-400 rounded-full wave-bar" style={{ animationDelay: '0.1s' }} />
+          <div className="w-1 bg-teal-300 rounded-full wave-bar" style={{ animationDelay: '0.3s' }} />
+          <div className="w-1 bg-sky-400 rounded-full wave-bar" style={{ animationDelay: '0.5s' }} />
+          <div className="w-1 bg-cyan-300 rounded-full wave-bar" style={{ animationDelay: '0.2s' }} />
+          <div className="w-1 bg-emerald-400 rounded-full wave-bar" style={{ animationDelay: '0.4s' }} />
+        </div>
+
+        <div className="flex items-center space-x-2">
+          <span className="text-slate-400">UOB API:</span>
+          <span className="text-emerald-400 font-bold">ONLINE</span>
+        </div>
+      </div>
+
       {/* Main Scoreboard: Score, Round, Level */}
       <ScoreBoard
         score={gameState.score}
