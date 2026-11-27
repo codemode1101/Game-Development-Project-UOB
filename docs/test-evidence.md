@@ -3,7 +3,7 @@
 **Project:** Fish Hunter (CIS045-3 Distributed Service Architectures)  
 **Test Framework:** Jest 29 + Supertest 7  
 **Database Test Mode:** In-Memory MongoDB (`mongodb-memory-server`)  
-**Status:** ✅ **100% PASSING (14 of 14 Tests)**  
+**Status:** ✅ **100% PASSING (15 of 15 Tests)**  
 
 ---
 
@@ -11,9 +11,8 @@
 
 ```text
 Test Suites: 4 passed, 4 total
-Tests:       14 passed, 14 total
+Tests:       15 passed, 15 total
 Snapshots:   0 total
-Time:        24.71 s
 Ran all test suites in band.
 ```
 
@@ -73,6 +72,9 @@ Ran all test suites in band.
      * **Result:** **PASSED**.
   4. `POST /api/game/answer should reject invalid non-digit values`:
      * **Expected:** HTTP 400 Bad Request when digit is out of range (e.g. 99).
+     * **Result:** **PASSED**.
+  5. `POST /api/game/answer should intercept client solution tampering with 403 Forbidden`:
+     * **Expected:** Anti-cheat middleware intercepts and rejects attempts by clients to submit a claimed solution directly.
      * **Result:** **PASSED**.
 
 ---
