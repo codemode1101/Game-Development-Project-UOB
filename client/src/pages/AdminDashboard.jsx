@@ -32,10 +32,11 @@ export const AdminDashboard = () => {
         adminApi.getStats(),
         adminApi.getUsers(1, 50),
       ]);
-      if (statsRes.success) setStats(statsRes.stats);
-      if (usersRes.success) setUsers(usersRes.users);
+      // Guard against undefined / network errors before reading .success
+      if (statsRes?.success) setStats(statsRes.stats);
+      if (usersRes?.success) setUsers(usersRes.users ?? []);
     } catch (err) {
-      setActionMsg({ type: 'error', text: err.message || 'Failed to fetch admin telemetry' });
+      setActionMsg({ type: 'error', text: err?.response?.data?.message || err.message || 'Failed to fetch admin telemetry' });
     } finally {
       setLoading(false);
       setRefreshing(false);
@@ -50,7 +51,7 @@ export const AdminDashboard = () => {
     const newRole = targetUser.role === 'admin' ? 'user' : 'admin';
     try {
       const res = await adminApi.updateUserRole(targetUser._id, newRole);
-      if (res.success) {
+      if (res?.success) {
         setUsers((prev) =>
           prev.map((u) => (u._id === targetUser._id ? { ...u, role: newRole } : u))
         );
@@ -61,7 +62,7 @@ export const AdminDashboard = () => {
         setTimeout(() => setActionMsg(null), 4000);
       }
     } catch (err) {
-      setActionMsg({ type: 'error', text: err.message || 'Role change failed' });
+      setActionMsg({ type: 'error', text: err?.response?.data?.message || err.message || 'Role change failed' });
     }
   };
 
@@ -69,12 +70,12 @@ export const AdminDashboard = () => {
     try {
       setClearingCache(true);
       const res = await adminApi.clearCache();
-      if (res.success) {
+      if (res?.success) {
         setActionMsg({ type: 'success', text: 'Fish Game puzzle cache cleared successfully!' });
         setTimeout(() => setActionMsg(null), 4000);
       }
     } catch (err) {
-      setActionMsg({ type: 'error', text: err.message || 'Failed to clear cache' });
+      setActionMsg({ type: 'error', text: err?.response?.data?.message || err.message || 'Failed to clear cache' });
     } finally {
       setClearingCache(false);
     }
