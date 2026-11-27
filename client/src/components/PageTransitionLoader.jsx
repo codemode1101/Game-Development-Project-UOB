@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Fish, Shield, Cpu, Waves, Sparkles, Compass } from 'lucide-react';
+import { playGlitchSequence } from '../utils/glitchSound';
 
 /**
  * PageTransitionLoader:
@@ -17,6 +18,9 @@ export const PageTransitionLoader = () => {
     // Start splash screen on mount or page reload
     setLoading(true);
     setProgress(0);
+
+    // Fire the glitch sound immediately when loader appears
+    playGlitchSequence();
 
     const startTime = Date.now();
     const duration = 1200; // 1.2 seconds smooth load sequence

@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import { Fish, Trophy, User, LogOut, Play, Volume2, VolumeX, ShieldCheck } from 'lucide-react';
 import { audioManager } from '../utils/audio';
+import { playMicroGlitch } from '../utils/glitchSound';
 
 export const Navbar = () => {
   const { user, isAuthenticated, isGuest, logout } = useAuth();
@@ -23,7 +24,7 @@ export const Navbar = () => {
     <header className="sticky top-0 z-40 w-full border-b border-amber-900/30" style={{ background: 'rgba(2,6,23,0.85)', backdropFilter: 'blur(20px)' }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         {/* Brand / Logo */}
-        <Link to="/" className="flex items-center space-x-3 group">
+        <Link to="/" className="flex items-center space-x-3 group" onClick={playMicroGlitch}>
           <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-amber-600 via-yellow-400 to-amber-300 flex items-center justify-center shadow-lg shadow-amber-500/40 group-hover:scale-105 transition-transform animate-death-star-pulse">
             <Fish className="w-6 h-6 text-slate-900 fill-current" />
           </div>
