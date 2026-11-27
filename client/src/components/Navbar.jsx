@@ -42,17 +42,19 @@ export const Navbar = () => {
 
         {/* Navigation Links */}
         <nav className="flex items-center space-x-1 sm:space-x-3">
-          <Link
-            to="/play"
-            className={`flex items-center space-x-2 px-3 sm:px-4 py-2 rounded-lg text-sm font-medium transition-all ${
-              isActive('/play')
-                ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 shadow-sm shadow-cyan-500/20'
-                : 'text-slate-300 hover:text-white hover:bg-slate-800/60'
-            }`}
-          >
-            <Play className="w-4 h-4 fill-current text-cyan-400" />
-            <span>Play</span>
-          </Link>
+          {user?.role !== 'admin' && (
+            <Link
+              to="/play"
+              className={`flex items-center space-x-2 px-3 sm:px-4 py-2 rounded-lg text-sm font-medium transition-all ${
+                isActive('/play')
+                  ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 shadow-sm shadow-cyan-500/20'
+                  : 'text-slate-300 hover:text-white hover:bg-slate-800/60'
+              }`}
+            >
+              <Play className="w-4 h-4 fill-current text-cyan-400" />
+              <span>Play</span>
+            </Link>
+          )}
 
           <Link
             to="/leaderboard"
