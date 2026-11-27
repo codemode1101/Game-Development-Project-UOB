@@ -9,6 +9,7 @@ import { LivesDisplay } from '../components/LivesDisplay';
 import { StreakBadge } from '../components/StreakBadge';
 import { GameOverModal } from '../components/GameOverModal';
 import { Play as PlayIcon, AlertCircle, CheckCircle, XCircle, Clock, Loader2, Fish, Sparkles } from 'lucide-react';
+import { audioManager } from '../utils/audio';
 
 export const Play = () => {
   const { user } = useAuth();
@@ -34,16 +35,18 @@ export const Play = () => {
     resumeGame();
   }, [resumeGame]);
 
-  // Handle feedback animation when answer is returned
+  // Handle feedback animation and audio when answer is returned
   useEffect(() => {
     if (lastResult) {
       if (lastResult.isCorrect) {
+        audioManager.playCorrect();
         setFeedback({
           type: 'success',
           text: `CORRECT! +${lastResult.pointsAwarded} PTS`,
           streak: lastResult.streak,
         });
       } else {
+        audioManager.playWrong();
         setFeedback({
           type: 'error',
           text: `INCORRECT! (Correct answer was ${lastResult.solution})`,
@@ -62,6 +65,7 @@ export const Play = () => {
   // Timer expiration handler
   const handleTimerExpire = useCallback(() => {
     if (submitting || !gameState || !currentRound || currentRound.answered) return;
+    audioManager.playWrong();
     // Submitting an invalid digit (-1) signals timeout on server
     submitAnswer(-1).catch((err) => {
       console.warn('Timer expiration submission error:', err.message);
@@ -70,6 +74,7 @@ export const Play = () => {
 
   const handleDigitSelect = async (digit) => {
     if (submitting || !currentRound || currentRound.answered) return;
+    audioManager.playBubble();
     try {
       await submitAnswer(digit);
     } catch (err) {
@@ -78,6 +83,7 @@ export const Play = () => {
   };
 
   const handleHintClick = async () => {
+    audioManager.playBubble();
     try {
       await requestHint();
     } catch (err) {
