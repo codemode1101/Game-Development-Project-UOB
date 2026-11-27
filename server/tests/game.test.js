@@ -89,4 +89,18 @@ describe('Game Play Engine (/api/game)', () => {
     expect(res.status).toBe(400);
     expect(res.body.success).toBe(false);
   });
+
+  it('POST /api/game/answer should intercept client solution tampering with 403 Forbidden', async () => {
+    const res = await request(app)
+      .post('/api/game/answer')
+      .set('Cookie', authCookie)
+      .send({
+        gameId: activeGameId,
+        digit: 3,
+        solution: 3, // Tampering attempt
+      });
+
+    expect(res.status).toBe(403);
+    expect(res.body.success).toBe(false);
+  });
 });
