@@ -19,7 +19,8 @@ import {
 } from 'lucide-react';
 
 export const Home = () => {
-  const { isAuthenticated, loginAsGuest } = useAuth();
+  const { user, isAuthenticated, loginAsGuest } = useAuth();
+  const isAdmin = user?.role === 'admin';
   const navigate = useNavigate();
 
   const handleGuestPlay = async () => {
@@ -77,17 +78,31 @@ export const Home = () => {
 
         {/* CTA Buttons */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
-          <Link
-            to="/play"
-            className="w-full sm:w-auto flex items-center justify-center gap-3 px-8 py-4 rounded-xl font-bold text-lg text-white cyber-button hover:scale-105 active:scale-95 transition-all animate-coral-pulse"
-            style={{
-              background:'linear-gradient(135deg, #ff6b35 0%, #ff8c42 100%)',
-              boxShadow:'0 8px 32px rgba(255,107,53,0.35)',
-            }}
-          >
-            <Fish className="w-5 h-5 fill-current" />
-            <span>Dive In Now</span>
-          </Link>
+          {isAdmin ? (
+            <Link
+              to="/admin"
+              className="w-full sm:w-auto flex items-center justify-center gap-3 px-8 py-4 rounded-xl font-bold text-lg text-white cyber-button hover:scale-105 active:scale-95 transition-all animate-coral-pulse"
+              style={{
+                background:'linear-gradient(135deg, #008ee6 0%, #00b4cc 100%)',
+                boxShadow:'0 8px 32px rgba(0,180,204,0.35)',
+              }}
+            >
+              <ShieldCheck className="w-5 h-5" />
+              <span>Admin Command Center</span>
+            </Link>
+          ) : (
+            <Link
+              to="/play"
+              className="w-full sm:w-auto flex items-center justify-center gap-3 px-8 py-4 rounded-xl font-bold text-lg text-white cyber-button hover:scale-105 active:scale-95 transition-all animate-coral-pulse"
+              style={{
+                background:'linear-gradient(135deg, #ff6b35 0%, #ff8c42 100%)',
+                boxShadow:'0 8px 32px rgba(255,107,53,0.35)',
+              }}
+            >
+              <Fish className="w-5 h-5 fill-current" />
+              <span>Dive In Now</span>
+            </Link>
+          )}
 
           {!isAuthenticated && (
             <button

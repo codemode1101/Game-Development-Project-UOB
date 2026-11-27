@@ -29,7 +29,7 @@ function App() {
           <Route
             path="/play"
             element={
-              <ProtectedRoute>
+              <ProtectedRoute disallowAdmin>
                 <Play />
               </ProtectedRoute>
             }
