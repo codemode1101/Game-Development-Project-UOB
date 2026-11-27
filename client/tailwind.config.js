@@ -5,23 +5,30 @@ export default {
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
   safelist: [
-    'animate-lightsaber-glow',
-    'animate-force-glow',
-    'animate-death-star-pulse',
-    'animate-hyperspace',
-    'animate-crawl',
-    'font-orbitron',
-    'text-sw-gold',
-    'text-sw-cyan',
+    'animate-fish-glow',
+    'animate-bio-glow',
+    'animate-coral-pulse',
+    'animate-bubble',
+    'animate-float',
+    'text-nemo-coral',
+    'text-nemo-cyan',
+    'text-nemo-sandy',
   ],
   theme: {
     extend: {
-      fontFamily: {
-        orbitron: ['Orbitron', 'monospace'],
-      },
       colors: {
+        nemo: {
+          coral:  '#ff6b35',
+          orange: '#ff8c42',
+          sandy:  '#f4c842',
+          cyan:   '#00d4e8',
+          teal:   '#00b4cc',
+          deep:   '#010d1a',
+          mid:    '#01152b',
+          surface:'#012d5a',
+        },
         ocean: {
-          50: '#ecfeff',
+          50:  '#ecfeff',
           100: '#cffafe',
           200: '#a5f3fc',
           300: '#67e8f9',
@@ -33,55 +40,41 @@ export default {
           900: '#164e63',
           950: '#083344',
         },
-        abyss: {
-          800: '#0f172a',
-          900: '#0a1120',
-          950: '#050b14',
-        },
-        sw: {
-          gold: '#ffe81f',
-          cyan: '#22d3ee',
-        }
       },
       animation: {
-        'pulse-fast': 'pulse 1s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+        'pulse-fast':    'pulse 1s cubic-bezier(0.4, 0, 0.6, 1) infinite',
         'bounce-subtle': 'bounce 2s infinite',
-        'float': 'float 3s ease-in-out infinite',
-        'lightsaber-glow': 'lightsaberGlow 2.5s ease-in-out infinite',
-        'force-glow': 'forceLightningGlow 2s ease-in-out infinite',
-        'death-star-pulse': 'deathStarPulse 2s ease-out infinite',
-        'hyperspace': 'hyperspaceFlash 1.5s ease-in-out infinite',
-        'crawl': 'crawlText 18s linear forwards',
+        'float':         'floatSubtle 4.5s ease-in-out infinite',
+        'fish-glow':     'fishGlow 2.5s ease-in-out infinite',
+        'bio-glow':      'bioGlow 2s ease-in-out infinite',
+        'coral-pulse':   'coralPulse 2.2s ease-out infinite',
+        'bubble':        'bubbleRise linear infinite',
       },
       keyframes: {
-        float: {
+        floatSubtle: {
           '0%, 100%': { transform: 'translateY(0)' },
-          '50%': { transform: 'translateY(-6px)' },
+          '50%':      { transform: 'translateY(-8px)' },
         },
-        lightsaberGlow: {
-          '0%, 100%': { textShadow: '0 0 10px #ffe81f, 0 0 25px #ffe81faa', color: '#ffe81f' },
-          '50%': { textShadow: '0 0 20px #ffe81f, 0 0 50px #ffe81fcc', color: '#fff9a0' },
+        fishGlow: {
+          '0%, 100%': { textShadow: '0 0 10px #ff6b35, 0 0 25px rgba(255,107,53,0.6)', color: '#ff6b35' },
+          '50%':      { textShadow: '0 0 22px #ff8c42, 0 0 55px rgba(255,140,66,0.7)',  color: '#ffa45b' },
         },
-        forceLightningGlow: {
-          '0%, 100%': { textShadow: '0 0 8px #22d3ee, 0 0 20px #22d3ee88' },
-          '50%': { textShadow: '0 0 18px #22d3ee, 0 0 40px #22d3eebb' },
+        bioGlow: {
+          '0%, 100%': { textShadow: '0 0 8px #00d4e8, 0 0 20px rgba(0,212,232,0.5)' },
+          '50%':      { textShadow: '0 0 18px #00d4e8, 0 0 45px rgba(0,212,232,0.7)' },
         },
-        deathStarPulse: {
-          '0%, 100%': { boxShadow: '0 0 0 0 rgba(255,232,31,0.4)' },
-          '50%': { boxShadow: '0 0 0 20px rgba(255,232,31,0)' },
+        coralPulse: {
+          '0%, 100%': { boxShadow: '0 0 0 0 rgba(255,107,53,0.4)' },
+          '50%':      { boxShadow: '0 0 0 16px rgba(255,107,53,0)' },
         },
-        hyperspaceFlash: {
-          '0%': { opacity: '0', transform: 'scaleX(1)' },
-          '50%': { opacity: '1', transform: 'scaleX(1.4)' },
-          '100%': { opacity: '0', transform: 'scaleX(1)' },
+        bubbleRise: {
+          '0%':   { transform: 'translateY(0) scale(0.85)',   opacity: '0.1' },
+          '20%':  { opacity: '0.5' },
+          '50%':  { transform: 'translateY(-50vh) translateX(14px) scale(1.05)' },
+          '80%':  { opacity: '0.35' },
+          '100%': { transform: 'translateY(-110vh) translateX(-10px) scale(1.15)', opacity: '0' },
         },
-        crawlText: {
-          '0%': { transform: 'translateY(100%) perspective(300px) rotateX(20deg)', opacity: '0' },
-          '5%': { opacity: '1' },
-          '90%': { opacity: '1' },
-          '100%': { transform: 'translateY(-200%) perspective(300px) rotateX(20deg)', opacity: '0' },
-        },
-      }
+      },
     },
   },
   plugins: [],

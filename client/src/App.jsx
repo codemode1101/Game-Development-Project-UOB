@@ -11,13 +11,15 @@ import { Leaderboard } from './pages/Leaderboard';
 import { Profile } from './pages/Profile';
 import { AdminDashboard } from './pages/AdminDashboard';
 import { GalacticBackground } from './components/GalacticBackground';
+import { NemoBackground } from './components/NemoBackground';
 import { PageTransitionLoader } from './components/PageTransitionLoader';
 
 function App() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#020617] text-slate-100 relative">
+    <div className="min-h-screen flex flex-col bg-[#010d1a] text-slate-100 relative">
       <PageTransitionLoader />
-      <GalacticBackground />
+      <NemoBackground />
+      {/* Keep GalacticBackground import but use Nemo */}
       <Navbar />
       <main className="flex-1 relative z-10">
         <Routes>
