@@ -11,10 +11,12 @@ import { Leaderboard } from './pages/Leaderboard';
 import { Profile } from './pages/Profile';
 import { AdminDashboard } from './pages/AdminDashboard';
 import { CyberBackground } from './components/CyberBackground';
+import { PageTransitionLoader } from './components/PageTransitionLoader';
 
 function App() {
   return (
     <div className="min-h-screen flex flex-col bg-[#050b14] text-slate-100 relative">
+      <PageTransitionLoader />
       <CyberBackground />
       <Navbar />
       <main className="flex-1 relative z-10">
