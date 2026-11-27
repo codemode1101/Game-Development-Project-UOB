@@ -59,10 +59,9 @@ export const Home = () => {
         className="text-center space-y-6 max-w-3xl mx-auto"
       >
 
-        {/* Badge */}
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider border"
-          style={{ background:'rgba(255,107,53,0.1)', borderColor:'rgba(255,107,53,0.35)', color:'#ff8c42' }}>
-          <Fish className="w-3.5 h-3.5" style={{ color:'#ff6b35' }} />
+        {/* Badge — iOS Liquid Glass Pill */}
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider ios-glass-pill text-white/95">
+          <Fish className="w-3.5 h-3.5 text-nemo-coral" />
           <span>Developed by T.Venujan &bull; University of Bedfordshire &bull; CIS045-3</span>
         </div>
 
@@ -162,8 +161,7 @@ export const Home = () => {
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.6 }}
         whileHover={{ y: -4 }}
-        className="relative rounded-3xl overflow-hidden border-2 shadow-2xl group animate-float"
-        style={{ borderColor:'rgba(255,107,53,0.45)', boxShadow:'0 20px 60px rgba(0,20,55,0.65)', background:'rgba(0,28,61,0.85)' }}>
+        className="relative ios-squircle glass-panel-glow overflow-hidden shadow-2xl group animate-float">
         <div className="relative h-72 sm:h-96 w-full overflow-hidden">
           <img
             src="/images/nemo-poster.jpg"

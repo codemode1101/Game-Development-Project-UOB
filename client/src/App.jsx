@@ -55,9 +55,11 @@ function App() {
         </Routes>
       </main>
 
-      {/* Global Footer */}
-      <footer className="border-t border-sky-400/20 py-6 text-center text-xs text-sky-100/80 font-mono relative z-10 bg-[#001836]/60 backdrop-blur-md">
-        <p>Fish Hunter &copy; 2026 &bull; Developed by <span className="text-nemo-coral font-bold">T.Venujan</span> &bull; University of Bedfordshire &bull; CIS045-3 Distributed Service Architectures</p>
+      {/* Global iOS Glass Pill Footer */}
+      <footer className="relative z-10 px-4 pb-5 pt-2">
+        <div className="max-w-4xl mx-auto rounded-full ios-glass-pill px-6 py-3 text-center text-xs text-sky-100/90 font-mono">
+          <p>Fish Hunter &copy; 2026 &bull; Developed by <span className="text-nemo-coral font-bold">T.Venujan</span> &bull; University of Bedfordshire &bull; CIS045-3</p>
+        </div>
       </footer>
     </div>
   );

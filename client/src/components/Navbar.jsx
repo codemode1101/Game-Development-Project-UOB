@@ -22,14 +22,15 @@ export const Navbar = () => {
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b glass-panel" style={{ borderColor:'rgba(255,107,53,0.2)' }}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-        {/* Brand / Logo */}
-        <Link to="/" className="flex items-center space-x-3 group" onClick={playMicroGlitch}>
-          <div className="w-10 h-10 rounded-xl flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform animate-coral-pulse"
-            style={{ background:'linear-gradient(135deg,#ff6b35,#ff8c42)', boxShadow:'0 4px 20px rgba(255,107,53,0.3)' }}>
-            <Fish className="w-6 h-6 text-white fill-current" />
-          </div>
+    <div className="sticky top-3 z-40 px-3 sm:px-6 pointer-events-none">
+      <header className="max-w-7xl mx-auto rounded-[28px] ios-glass-pill pointer-events-auto transition-all">
+        <div className="px-4 sm:px-6 h-16 flex items-center justify-between">
+          {/* Brand / Logo */}
+          <Link to="/" className="flex items-center space-x-3 group" onClick={playMicroGlitch}>
+            <div className="w-10 h-10 rounded-[14px] flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform animate-coral-pulse border border-white/30"
+              style={{ background:'linear-gradient(135deg,#ff6b35,#ff8c42)', boxShadow:'inset 0 1px 0 rgba(255,255,255,0.45), 0 6px 20px rgba(255,107,53,0.35)' }}>
+              <Fish className="w-6 h-6 text-white fill-current" />
+            </div>
           <div>
             <span className="text-xl font-nemo tracking-wide text-white drop-shadow-[0_2px_8px_rgba(0,140,255,0.5)]">
               FISH <span className="text-nemo-coral">HUNTER</span>
@@ -167,7 +168,8 @@ export const Navbar = () => {
             </div>
           )}
         </nav>
-      </div>
-    </header>
+        </div>
+      </header>
+    </div>
   );
 };
