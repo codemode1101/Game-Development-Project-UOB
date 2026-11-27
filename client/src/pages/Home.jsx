@@ -11,12 +11,11 @@ import {
   Cpu,
   Lock,
   Sparkles,
-  Anchor,
   Waves,
   Compass,
   Radar,
   Activity,
-  Eye,
+  Anchor,
 } from 'lucide-react';
 
 export const Home = () => {
@@ -34,209 +33,232 @@ export const Home = () => {
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-8 sm:py-16 space-y-16 animate-fadeIn">
-      {/* ── Star Wars Opening Crawl Hero ── */}
+
+      {/* ── Finding Nemo Hero ── */}
       <div className="text-center space-y-6 max-w-3xl mx-auto">
 
-        {/* Episode Badge */}
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-semibold uppercase tracking-wider shadow-sm shadow-amber-500/20">
-          <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-          <span>University of Bedfordshire &bull; CIS045-3 &bull; A Galaxy Far, Far Away</span>
+        {/* Badge */}
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider border"
+          style={{ background:'rgba(255,107,53,0.1)', borderColor:'rgba(255,107,53,0.35)', color:'#ff8c42' }}>
+          <Fish className="w-3.5 h-3.5" style={{ color:'#ff6b35' }} />
+          <span>University of Bedfordshire &bull; CIS045-3 &bull; P. Sherman, 42 Wallaby Way</span>
         </div>
 
-        {/* Star Wars styled title */}
-        <div className="space-y-1">
-          <p className="text-sm font-mono text-amber-400/70 tracking-[0.4em] uppercase animate-force-glow">
-            A long time ago in a galaxy far, far away...
+        {/* Title */}
+        <div className="space-y-2">
+          <p className="text-sm font-mono tracking-[0.4em] uppercase animate-bio-glow" style={{ color:'#00d4e8' }}>
+            Just keep swimming, just keep swimming...
           </p>
-          <h1
-            className="text-5xl sm:text-7xl font-black tracking-tight leading-tight font-orbitron"
-            style={{ fontFamily: "'Orbitron', monospace" }}
-          >
-            <span className="text-sw-gold animate-lightsaber-glow">FISH</span>
+          <h1 className="text-5xl sm:text-7xl font-black tracking-tight leading-tight">
+            <span className="animate-fish-glow" style={{ color:'#ff6b35' }}>FISH</span>
             {' '}
-            <span className="bg-gradient-to-r from-cyan-300 via-sky-200 to-cyan-400 bg-clip-text text-transparent animate-force-glow">
+            <span style={{
+              background:'linear-gradient(135deg, #00d4e8 0%, #38bdf8 50%, #00b4cc 100%)',
+              WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent',
+            }}>
               HUNTER
             </span>
           </h1>
           <p className="text-xs font-mono tracking-widest text-slate-500 uppercase">
-            Episode CIS045-3 &nbsp;&bull;&nbsp; The Galactic Fish Protocol
+            Episode CIS045-3 &nbsp;&bull;&nbsp; The Great Barrier Reef Protocol
           </p>
         </div>
 
         <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto">
-          Cross the galaxy solving real-time fish equation matrix missions. The Force
-          is powered by Express, React, WebSockets, and Dr. Marc Conrad's external Fish Game API.
-          Your destiny awaits, Rebel.
+          Dive into the deep and solve real-time fish equation puzzles before the tide turns.
+          Powered by Express, React, WebSockets, and Dr. Marc Conrad's external Fish Game API.
         </p>
 
-        {/* CTA Buttons — Galactic styling */}
+        {/* CTA Buttons */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
           <Link
             to="/play"
-            className="w-full sm:w-auto flex items-center justify-center gap-3 px-8 py-4 rounded-xl font-bold text-lg text-black bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-400 hover:from-yellow-300 hover:to-amber-300 shadow-xl shadow-amber-500/40 hover:shadow-amber-400/60 hover:scale-105 active:scale-95 transition-all cyber-button font-orbitron animate-death-star-pulse"
-            style={{ fontFamily: "'Orbitron', monospace" }}
+            className="w-full sm:w-auto flex items-center justify-center gap-3 px-8 py-4 rounded-xl font-bold text-lg text-white cyber-button hover:scale-105 active:scale-95 transition-all animate-coral-pulse"
+            style={{
+              background:'linear-gradient(135deg, #ff6b35 0%, #ff8c42 100%)',
+              boxShadow:'0 8px 32px rgba(255,107,53,0.35)',
+            }}
           >
-            <Zap className="w-5 h-5 fill-current" />
-            <span>Enter the Galaxy</span>
+            <Fish className="w-5 h-5 fill-current" />
+            <span>Dive In Now</span>
           </Link>
 
           {!isAuthenticated && (
             <button
               onClick={handleGuestPlay}
-              className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-4 rounded-xl font-semibold text-amber-200 bg-slate-900/80 hover:bg-slate-800/80 border border-amber-700/50 hover:border-amber-400/60 transition-all hover:scale-105 active:scale-95"
+              className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-4 rounded-xl font-semibold transition-all hover:scale-105 active:scale-95 border"
+              style={{
+                background:'rgba(1,20,45,0.8)', borderColor:'rgba(255,107,53,0.4)',
+                color:'#ffb088',
+              }}
             >
-              <Play className="w-4 h-4 text-amber-400 fill-current" />
-              <span>Join the Rebellion (Guest)</span>
+              <Play className="w-4 h-4 fill-current" style={{ color:'#ff8c42' }} />
+              <span>Guest Swim (No Login)</span>
             </button>
           )}
 
           <Link
             to="/leaderboard"
-            className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-4 rounded-xl font-semibold text-slate-300 hover:text-white bg-slate-900/40 hover:bg-slate-800/60 border border-slate-800 hover:border-cyan-500/40 transition-all hover:scale-105 active:scale-95"
+            className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-4 rounded-xl font-semibold text-slate-300 hover:text-white border border-slate-800 hover:border-cyan-500/40 bg-slate-900/40 hover:bg-slate-800/60 transition-all hover:scale-105 active:scale-95"
           >
-            <Trophy className="w-4 h-4 text-amber-400" />
-            <span>Galactic Leaderboard</span>
+            <Trophy className="w-4 h-4" style={{ color:'#f4c842' }} />
+            <span>Reef Leaderboard</span>
           </Link>
         </div>
       </div>
 
-      {/* ── Galactic Space Showcase Banner ── */}
-      <div className="relative rounded-3xl overflow-hidden border-2 border-amber-500/30 shadow-2xl shadow-amber-900/20 group animate-float"
-           style={{ background: 'rgba(2,6,23,0.85)', backdropFilter: 'blur(16px)' }}>
-        <div className="relative h-64 sm:h-96 w-full overflow-hidden">
+      {/* ── Hero Ocean Banner with real Nemo-style imagery ── */}
+      <div className="relative rounded-3xl overflow-hidden border-2 shadow-2xl group animate-float"
+        style={{ borderColor:'rgba(255,107,53,0.4)', boxShadow:'0 20px 60px rgba(0,10,30,0.6)', background:'rgba(1,20,45,0.85)' }}>
+        <div className="relative h-72 sm:h-96 w-full overflow-hidden">
+          {/* Beautiful coral reef / ocean image from Unsplash */}
           <img
-            src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1200&q=80"
-            alt="Star Wars Galactic Space"
-            className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 brightness-50"
+            src="https://images.unsplash.com/photo-1546026423-cc4642628d2b?auto=format&fit=crop&w=1400&q=80"
+            alt="Coral Reef - Finding Nemo Ocean"
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+            style={{ filter:'brightness(0.55) saturate(1.3)' }}
           />
-          {/* Radar Scan Line Sweep */}
-          <div className="sonar-scanner" style={{ background: 'linear-gradient(90deg,transparent,#ffe81f,#fbbf24,transparent)', boxShadow: '0 0 12px #ffe81f' }} />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#020617] via-[#020617]/50 to-transparent" />
+          {/* Cyan sonar scan */}
+          <div className="sonar-scanner" />
+          <div className="absolute inset-0" style={{ background:'linear-gradient(to top, #010d1a 0%, rgba(1,13,26,0.3) 60%, transparent 100%)' }} />
 
-          {/* Floating Star Wars title overlay */}
+          {/* Title overlay */}
           <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-6">
-            <p className="text-amber-400 text-sm font-mono tracking-[0.5em] uppercase mb-3 animate-force-glow">
-              Rebel Alliance Intelligence Division
+            <p className="text-sm font-mono tracking-[0.5em] uppercase mb-3 animate-bio-glow" style={{ color:'#00d4e8' }}>
+              Coral Sea Research Division
             </p>
-            <h2
-              className="text-3xl sm:text-5xl font-black text-sw-gold font-orbitron animate-lightsaber-glow"
-              style={{ fontFamily: "'Orbitron', monospace" }}
-            >
-              GALACTIC FISH PROTOCOL
+            <h2 className="text-3xl sm:text-5xl font-black animate-fish-glow" style={{ color:'#ff6b35' }}>
+              THE GREAT BARRIER FISH
             </h2>
             <p className="mt-3 text-slate-300 text-sm max-w-md">
-              Crack the fish equation matrix — the Empire cannot stop you if your math is strong.
+              Crack the fish equation matrix — Nemo is counting on you.
             </p>
           </div>
         </div>
 
-        {/* HUD Overlay Badges */}
+        {/* HUD Badges */}
         <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 rounded-xl bg-amber-500/20 backdrop-blur-md border border-amber-400/40 flex items-center justify-center text-amber-300 animate-death-star-pulse">
-              <Radar className="w-5 h-5 animate-spin" />
+            <div className="w-10 h-10 rounded-xl backdrop-blur-md flex items-center justify-center animate-coral-pulse"
+              style={{ background:'rgba(255,107,53,0.2)', border:'1px solid rgba(255,107,53,0.4)', color:'#ff8c42' }}>
+              <Compass className="w-5 h-5 animate-spin" />
             </div>
             <div>
-              <span className="text-xs font-mono uppercase text-amber-400 font-bold tracking-wider block">
-                Millennium Falcon · Hyperspace Route CIS045
+              <span className="text-xs font-mono uppercase font-bold tracking-wider block" style={{ color:'#ff8c42' }}>
+                Research Vessel Nemo-045
               </span>
               <span className="text-white text-sm font-extrabold tracking-tight">
-                Deep Space Mission · Coordinates: Alderaan Sector
+                Great Barrier Reef Sector &bull; Depth: 42m
               </span>
             </div>
           </div>
-
           <div className="flex items-center space-x-2 text-xs font-mono">
-            <span className="px-2.5 py-1 rounded-lg bg-slate-900/80 border border-amber-500/40 text-amber-300">
-              HYPERDRIVE: ONLINE
+            <span className="px-2.5 py-1 rounded-lg" style={{ background:'rgba(1,13,26,0.8)', border:'1px solid rgba(0,212,232,0.4)', color:'#00d4e8' }}>
+              SONAR: ACTIVE
             </span>
-            <span className="px-2.5 py-1 rounded-lg bg-slate-900/80 border border-emerald-500/40 text-emerald-300 flex items-center gap-1">
-              <Activity className="w-3 h-3 text-emerald-400" />
-              FORCE: ACTIVE
+            <span className="px-2.5 py-1 rounded-lg flex items-center gap-1" style={{ background:'rgba(1,13,26,0.8)', border:'1px solid rgba(52,211,153,0.4)', color:'#6ee7b7' }}>
+              <Activity className="w-3 h-3" />
+              API: ONLINE
             </span>
           </div>
         </div>
       </div>
 
-      {/* Visual Feature Cards with Real Marine Imagery */}
+      {/* ── 3 Feature Cards with Ocean Imagery ── */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {/* Card 1 */}
-        <div className="rounded-2xl glass-panel overflow-hidden border border-cyan-500/30 group hover:border-cyan-400/60 transition-all hover:-translate-y-1">
-          <div className="h-40 overflow-hidden relative">
+
+        {/* Card 1 — Clownfish (Game Rounds) */}
+        <div className="rounded-2xl glass-panel overflow-hidden group hover:-translate-y-1 transition-all"
+          style={{ border:'1px solid rgba(255,107,53,0.3)' }}
+          onMouseEnter={(e) => e.currentTarget.style.borderColor='rgba(255,107,53,0.6)'}
+          onMouseLeave={(e) => e.currentTarget.style.borderColor='rgba(255,107,53,0.3)'}>
+          <div className="h-44 overflow-hidden relative">
             <img
-              src="https://images.unsplash.com/photo-1682687220063-4742bd7fd538?auto=format&fit=crop&w=600&q=80"
-              alt="Hadal Abyss Expedition"
+              src="https://images.unsplash.com/photo-1437622368342-7a3d73a34c8f?auto=format&fit=crop&w=600&q=80"
+              alt="Clownfish in Anemone"
               className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+              style={{ filter:'brightness(0.6) saturate(1.4)' }}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent" />
-            <div className="absolute top-3 left-3 px-2 py-0.5 rounded-full bg-cyan-950/80 border border-cyan-500/40 text-[10px] font-mono text-cyan-300">
+            <div className="absolute inset-0" style={{ background:'linear-gradient(to top, #010d1a, rgba(1,13,26,0.3), transparent)' }} />
+            <div className="absolute top-3 left-3 px-2 py-0.5 rounded-full text-[10px] font-mono"
+              style={{ background:'rgba(255,107,53,0.2)', border:'1px solid rgba(255,107,53,0.5)', color:'#ff8c42' }}>
               3 LIVES &bull; 10 ROUNDS
             </div>
           </div>
-          <div className="p-6 space-y-2">
+          <div className="p-5 space-y-2">
             <h3 className="text-lg font-bold text-white flex items-center gap-2">
-              <Fish className="w-5 h-5 text-cyan-400 fill-current" />
-              <span>Abyssal Equations</span>
+              <Fish className="w-5 h-5 fill-current" style={{ color:'#ff6b35' }} />
+              <span>Clownfish Equations</span>
             </h3>
             <p className="text-xs text-slate-400 leading-relaxed">
-              10 escalating rounds where you calculate hidden fish quantities from external puzzle streams. Keep your lives above zero to conquer the expedition.
+              10 escalating rounds: calculate hidden fish quantities from puzzle streams. Survive all 10 to escape the shark!
             </p>
           </div>
         </div>
 
-        {/* Card 2 */}
-        <div className="rounded-2xl glass-panel overflow-hidden border border-amber-500/30 group hover:border-amber-400/60 transition-all hover:-translate-y-1">
-          <div className="h-40 overflow-hidden relative">
+        {/* Card 2 — Blue Tang (Streaks) */}
+        <div className="rounded-2xl glass-panel overflow-hidden group hover:-translate-y-1 transition-all"
+          style={{ border:'1px solid rgba(0,180,204,0.3)' }}
+          onMouseEnter={(e) => e.currentTarget.style.borderColor='rgba(0,212,232,0.6)'}
+          onMouseLeave={(e) => e.currentTarget.style.borderColor='rgba(0,180,204,0.3)'}>
+          <div className="h-44 overflow-hidden relative">
             <img
-              src="https://images.unsplash.com/photo-1546026423-cc4642628d2b?auto=format&fit=crop&w=600&q=80"
-              alt="Bioluminescent Coral Matrix"
+              src="https://images.unsplash.com/photo-1559827291-72ee739d0d9a?auto=format&fit=crop&w=600&q=80"
+              alt="Blue Tang Fish — Dory"
               className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+              style={{ filter:'brightness(0.55) saturate(1.5)' }}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent" />
-            <div className="absolute top-3 left-3 px-2 py-0.5 rounded-full bg-amber-950/80 border border-amber-500/40 text-[10px] font-mono text-amber-300">
+            <div className="absolute inset-0" style={{ background:'linear-gradient(to top, #010d1a, rgba(1,13,26,0.3), transparent)' }} />
+            <div className="absolute top-3 left-3 px-2 py-0.5 rounded-full text-[10px] font-mono"
+              style={{ background:'rgba(0,180,204,0.2)', border:'1px solid rgba(0,212,232,0.5)', color:'#00d4e8' }}>
               DYNAMIC TIMER
             </div>
           </div>
-          <div className="p-6 space-y-2">
+          <div className="p-5 space-y-2">
             <h3 className="text-lg font-bold text-white flex items-center gap-2">
-              <Zap className="w-5 h-5 text-amber-400" />
-              <span>Streaks & Multipliers</span>
+              <Zap className="w-5 h-5" style={{ color:'#00d4e8' }} />
+              <span>Streaks &amp; Multipliers</span>
             </h3>
             <p className="text-xs text-slate-400 leading-relaxed">
-              Timers compress from 30s to 10s as levels rise. Chain 3+ consecutive correct answers to unlock 2x and 3x multiplier boosts for maximum score.
+              Timers shrink from 30s → 10s as levels rise. Chain 3+ correct answers to unlock 2× and 3× score multipliers.
             </p>
           </div>
         </div>
 
-        {/* Card 3 */}
-        <div className="rounded-2xl glass-panel overflow-hidden border border-teal-500/30 group hover:border-teal-400/60 transition-all hover:-translate-y-1">
-          <div className="h-40 overflow-hidden relative">
+        {/* Card 3 — Coral Reef (Leaderboard) */}
+        <div className="rounded-2xl glass-panel overflow-hidden group hover:-translate-y-1 transition-all"
+          style={{ border:'1px solid rgba(244,200,66,0.3)' }}
+          onMouseEnter={(e) => e.currentTarget.style.borderColor='rgba(244,200,66,0.6)'}
+          onMouseLeave={(e) => e.currentTarget.style.borderColor='rgba(244,200,66,0.3)'}>
+          <div className="h-44 overflow-hidden relative">
             <img
-              src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=600&q=80"
-              alt="Real-time Radar Array"
+              src="https://images.unsplash.com/photo-1682687220063-4742bd7fd538?auto=format&fit=crop&w=600&q=80"
+              alt="Coral Reef Ecosystem"
               className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+              style={{ filter:'brightness(0.55) saturate(1.3)' }}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent" />
-            <div className="absolute top-3 left-3 px-2 py-0.5 rounded-full bg-teal-950/80 border border-teal-500/40 text-[10px] font-mono text-teal-300">
+            <div className="absolute inset-0" style={{ background:'linear-gradient(to top, #010d1a, rgba(1,13,26,0.3), transparent)' }} />
+            <div className="absolute top-3 left-3 px-2 py-0.5 rounded-full text-[10px] font-mono"
+              style={{ background:'rgba(244,200,66,0.15)', border:'1px solid rgba(244,200,66,0.5)', color:'#f4c842' }}>
               SOCKET.IO REAL-TIME
             </div>
           </div>
-          <div className="p-6 space-y-2">
+          <div className="p-5 space-y-2">
             <h3 className="text-lg font-bold text-white flex items-center gap-2">
-              <Trophy className="w-5 h-5 text-teal-400" />
-              <span>Live Broadcast Sync</span>
+              <Trophy className="w-5 h-5" style={{ color:'#f4c842' }} />
+              <span>Live Reef Rankings</span>
             </h3>
             <p className="text-xs text-slate-400 leading-relaxed">
-              Every completed match immediately broadcasts to all active connected browsers across WebSockets, synchronizing rankings with zero page refresh.
+              Every match broadcasts live to all browsers via WebSockets — rankings sync instantly across the whole reef.
             </p>
           </div>
         </div>
       </div>
 
-      {/* Architectural Theme Highlights (CIS045-3 Marking Criteria) */}
-      <div className="p-8 rounded-3xl glass-panel-glow border border-cyan-500/30 space-y-6">
+      {/* ── Architecture Panel (CIS045-3) ── */}
+      <div className="p-8 rounded-3xl glass-panel-glow space-y-6" style={{ borderColor:'rgba(0,212,232,0.3)' }}>
         <div className="text-center space-y-2">
-          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
+          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
             Engineered For Software Architecture Excellence (CIS045-3)
           </h2>
           <p className="text-sm text-slate-400 max-w-2xl mx-auto">
@@ -245,48 +267,36 @@ export const Home = () => {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
-          <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-2">
-            <div className="flex items-center gap-2 text-cyan-400 font-bold">
+          <div className="p-4 rounded-xl space-y-2" style={{ background:'rgba(1,20,45,0.6)', border:'1px solid rgba(255,255,255,0.07)' }}>
+            <div className="flex items-center gap-2 font-bold" style={{ color:'#00d4e8' }}>
               <Cpu className="w-4 h-4" />
-              <span>Low Coupling & Cohesion</span>
+              <span>Low Coupling &amp; Cohesion</span>
             </div>
-            <p className="text-slate-400">
-              Restaurant MVC: routes, controllers (waiters), services (chefs), models (pantry). Adapter pattern isolates external API changes.
-            </p>
+            <p className="text-slate-400">MVC: routes, controllers (waiters), services (chefs), models (pantry). Adapter pattern isolates external API changes.</p>
           </div>
-
-          <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-2">
-            <div className="flex items-center gap-2 text-amber-400 font-bold">
+          <div className="p-4 rounded-xl space-y-2" style={{ background:'rgba(1,20,45,0.6)', border:'1px solid rgba(255,255,255,0.07)' }}>
+            <div className="flex items-center gap-2 font-bold" style={{ color:'#ff8c42' }}>
               <Zap className="w-4 h-4" />
               <span>Event-Driven Flow</span>
             </div>
-            <p className="text-slate-400">
-              Dual-tier architecture: internal Node.js EventEmitter bus decouples domain events from outward Socket.io WebSocket broadcasts.
-            </p>
+            <p className="text-slate-400">Node.js EventEmitter bus decouples domain events from Socket.io WebSocket broadcasts.</p>
           </div>
-
-          <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-2">
-            <div className="flex items-center gap-2 text-emerald-400 font-bold">
+          <div className="p-4 rounded-xl space-y-2" style={{ background:'rgba(1,20,45,0.6)', border:'1px solid rgba(255,255,255,0.07)' }}>
+            <div className="flex items-center gap-2 font-bold" style={{ color:'#6ee7b7' }}>
               <Server className="w-4 h-4" />
               <span>Interoperability</span>
             </div>
-            <p className="text-slate-400">
-              Node server consumes Dr. Marc Conrad's PHP Fish API with anti-cheat solution hiding, 6s timeouts, and offline fallback cache.
-            </p>
+            <p className="text-slate-400">Node server consumes Dr. Marc Conrad's PHP Fish API with anti-cheat hiding, 6s timeouts, and offline fallback cache.</p>
           </div>
-
-          <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-2">
-            <div className="flex items-center gap-2 text-purple-400 font-bold">
+          <div className="p-4 rounded-xl space-y-2" style={{ background:'rgba(1,20,45,0.6)', border:'1px solid rgba(255,255,255,0.07)' }}>
+            <div className="flex items-center gap-2 font-bold" style={{ color:'#c084fc' }}>
               <Lock className="w-4 h-4" />
-              <span>Virtual Identity & RBAC</span>
+              <span>Virtual Identity &amp; RBAC</span>
             </div>
-            <p className="text-slate-400">
-              Bcrypt 10-salt hashing, stateless JWT stored in secure httpOnly cookies, Role-Based Access Control, and custom avatar profiles.
-            </p>
+            <p className="text-slate-400">Bcrypt 10-salt hashing, stateless JWT in httpOnly cookies, Role-Based Access Control, custom avatar profiles.</p>
           </div>
         </div>
       </div>
     </div>
   );
 };
-

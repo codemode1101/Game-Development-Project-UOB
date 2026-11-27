@@ -1,250 +1,134 @@
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* ═══════════════════════════════════════════════
+   FINDING NEMO — Deep Ocean Theme
+   Palette:
+     Ocean Deep   #010d1a  #01152b  #012d5a
+     Coral        #ff6b35  #ff8c42  #ffa45b
+     Cyan/Teal    #00d4e8  #00b4cc  #38bdf8
+     Sandy        #f4c842  #e8b800
+     Bubble white rgba(200,240,255,0.5)
+═══════════════════════════════════════════════ */
+
 @layer base {
   body {
-    @apply bg-[#020617] text-slate-100 font-['Outfit',sans-serif] antialiased overflow-x-hidden;
+    @apply bg-[#010d1a] text-slate-100 font-['Outfit',sans-serif] antialiased overflow-x-hidden;
   }
 }
 
-/* ═══════════════════════════════════════════════════
-   STAR WARS GALACTIC THEME — Custom Fonts & FX
-═══════════════════════════════════════════════════ */
+/* ── Scrollbars ── */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #010d1a; }
+::-webkit-scrollbar-thumb { background: #014474; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #00b4cc; }
 
-/* Orbitron galactic font utility */
-.font-orbitron {
-  font-family: 'Orbitron', 'Press Start 2P', monospace;
-}
-
-/* Star Wars gold lightsaber glow */
-@keyframes lightsaberGlow {
-  0%, 100% {
-    text-shadow: 0 0 10px #ffe81f, 0 0 25px #ffe81faa, 0 0 50px #ffe81f55;
-    color: #ffe81f;
-  }
-  50% {
-    text-shadow: 0 0 20px #ffe81f, 0 0 50px #ffe81fcc, 0 0 90px #ffe81f77;
-    color: #fff9a0;
-  }
-}
-.animate-lightsaber-glow {
-  animation: lightsaberGlow 2.5s ease-in-out infinite;
-}
-
-/* Cyan Force lightning glow */
-@keyframes forceLightningGlow {
-  0%, 100% {
-    text-shadow: 0 0 8px #22d3ee, 0 0 20px #22d3ee88, 0 0 40px #22d3ee44;
-  }
-  50% {
-    text-shadow: 0 0 18px #22d3ee, 0 0 40px #22d3eebb, 0 0 80px #22d3ee66;
-  }
-}
-.animate-force-glow {
-  animation: forceLightningGlow 2s ease-in-out infinite;
-}
-
-/* Star Wars opening crawl text animation */
-@keyframes crawlText {
-  0% {
-    transform: translateY(100%) perspective(300px) rotateX(20deg);
-    opacity: 0;
-  }
-  5% {
-    opacity: 1;
-  }
-  90% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(-200%) perspective(300px) rotateX(20deg);
-    opacity: 0;
-  }
-}
-.animate-crawl {
-  animation: crawlText 18s linear forwards;
-}
-
-/* Hyperspace jump flash */
-@keyframes hyperspaceFlash {
-  0% { opacity: 0; transform: scaleX(1); }
-  50% { opacity: 1; transform: scaleX(1.4); }
-  100% { opacity: 0; transform: scaleX(1); }
-}
-.animate-hyperspace {
-  animation: hyperspaceFlash 1.5s ease-in-out infinite;
-}
-
-/* Death Star targeting pulse */
-@keyframes deathStarPulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 232, 31, 0.4); }
-  50% { box-shadow: 0 0 0 20px rgba(255, 232, 31, 0); }
-}
-.animate-death-star-pulse {
-  animation: deathStarPulse 2s ease-out infinite;
-}
-
-/* Galactic text color */
-.text-sw-gold {
-  color: #ffe81f;
-  text-shadow: 0 0 12px rgba(255, 232, 31, 0.5);
-}
-.text-sw-cyan {
-  color: #22d3ee;
-  text-shadow: 0 0 10px rgba(34, 211, 238, 0.4);
-}
-
-/* Custom glowing effects and arcade styles */
-.arcade-font {
-  font-family: 'Press Start 2P', monospace;
-}
-
-/* Ambient Floating Bubble Keyframes */
-@keyframes bubbleRise {
-  0% {
-    transform: translateY(0) scale(0.85);
-    opacity: 0.1;
-  }
-  20% {
-    opacity: 0.45;
-  }
-  50% {
-    transform: translateY(-50vh) translateX(15px) scale(1.05);
-  }
-  80% {
-    opacity: 0.35;
-  }
-  100% {
-    transform: translateY(-110vh) translateX(-10px) scale(1.15);
-    opacity: 0;
-  }
-}
-
-.animate-bubble {
-  animation: bubbleRise linear infinite;
-}
-
-/* Sonar Radar Scan Line */
-@keyframes sonarSweep {
-  0% {
-    top: 0%;
-    opacity: 0.8;
-  }
-  50% {
-    opacity: 0.5;
-  }
-  100% {
-    top: 100%;
-    opacity: 0.1;
-  }
-}
-
-.sonar-scanner {
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, #22d3ee, #06b6d4, transparent);
-  box-shadow: 0 0 12px #22d3ee;
-  animation: sonarSweep 3.2s ease-in-out infinite;
-  pointer-events: none;
-  z-index: 10;
-}
-
-/* Interactive Cyber Tactile Button */
-.cyber-button {
-  position: relative;
-  overflow: hidden;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.cyber-button::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
-  transition: transform 0.6s ease;
-  pointer-events: none;
-}
-
-.cyber-button:hover::before {
-  transform: translateX(200%);
-}
-
+/* ── Glass panels ── */
 .glass-panel {
-  background: rgba(10, 25, 47, 0.75);
+  background: rgba(1, 20, 45, 0.78);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(34, 211, 238, 0.18);
+  border: 1px solid rgba(0, 180, 204, 0.18);
 }
-
 .glass-panel-glow {
-  background: rgba(10, 25, 47, 0.88);
+  background: rgba(1, 20, 45, 0.88);
   backdrop-filter: blur(16px);
-  border: 1px solid rgba(34, 211, 238, 0.35);
-  box-shadow: 0 0 30px rgba(6, 182, 212, 0.15);
+  border: 1px solid rgba(0, 212, 232, 0.35);
+  box-shadow: 0 0 30px rgba(0, 180, 204, 0.15);
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
-
 .glass-panel-glow:hover {
-  border-color: rgba(34, 211, 238, 0.55);
-  box-shadow: 0 0 40px rgba(6, 182, 212, 0.28);
+  border-color: rgba(0, 212, 232, 0.55);
+  box-shadow: 0 0 40px rgba(0, 180, 204, 0.28);
 }
 
-/* Floating Image Container Animation */
+/* ── Nemo colour utilities ── */
+.text-nemo-coral  { color: #ff6b35; text-shadow: 0 0 12px rgba(255,107,53,0.5); }
+.text-nemo-cyan   { color: #00d4e8; text-shadow: 0 0 10px rgba(0,212,232,0.4); }
+.text-nemo-sandy  { color: #f4c842; text-shadow: 0 0 10px rgba(244,200,66,0.45); }
+.text-nemo-white  { color: #e0f8ff; }
+.text-glow        { text-shadow: 0 0 14px rgba(0,212,232,0.6); }
+
+/* ── Bubble rise animation ── */
+@keyframes bubbleRise {
+  0%   { transform: translateY(0) scale(0.85);   opacity: 0.1; }
+  20%  { opacity: 0.5; }
+  50%  { transform: translateY(-50vh) translateX(14px) scale(1.05); }
+  80%  { opacity: 0.35; }
+  100% { transform: translateY(-110vh) translateX(-10px) scale(1.15); opacity: 0; }
+}
+.animate-bubble { animation: bubbleRise linear infinite; }
+
+/* ── Coral pulse glow (like anemone) ── */
+@keyframes coralPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255,107,53,0.4); }
+  50%       { box-shadow: 0 0 0 16px rgba(255,107,53,0); }
+}
+.animate-coral-pulse { animation: coralPulse 2.2s ease-out infinite; }
+
+/* ── Neon fish glow ── */
+@keyframes fishGlow {
+  0%, 100% { text-shadow: 0 0 10px #ff6b35, 0 0 25px #ff6b35aa; color: #ff6b35; }
+  50%       { text-shadow: 0 0 22px #ff8c42, 0 0 55px #ff8c42cc;  color: #ffa45b; }
+}
+.animate-fish-glow { animation: fishGlow 2.5s ease-in-out infinite; }
+
+/* ── Bioluminescent cyan glow ── */
+@keyframes bioGlow {
+  0%, 100% { text-shadow: 0 0 8px #00d4e8, 0 0 20px #00d4e888; }
+  50%       { text-shadow: 0 0 18px #00d4e8, 0 0 45px #00d4e8bb; }
+}
+.animate-bio-glow { animation: bioGlow 2s ease-in-out infinite; }
+
+/* ── Water caustic shimmer on surface ── */
+@keyframes surfaceShimmer {
+  0%, 100% { opacity: 0.07; transform: scaleX(1); }
+  50%       { opacity: 0.14; transform: scaleX(1.05); }
+}
+.nemo-surface-shimmer {
+  background: linear-gradient(to bottom, rgba(0,220,255,0.12), transparent);
+  animation: surfaceShimmer 4s ease-in-out infinite;
+}
+
+/* ── Sonar scan line (keeps working in nemo palette) ── */
+@keyframes sonarSweep {
+  0%   { top: 0%;   opacity: 0.8; }
+  50%  { opacity: 0.5; }
+  100% { top: 100%; opacity: 0.1; }
+}
+.sonar-scanner {
+  position: absolute; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, #00d4e8, #38bdf8, transparent);
+  box-shadow: 0 0 12px #00d4e8;
+  animation: sonarSweep 3.2s ease-in-out infinite;
+  pointer-events: none; z-index: 10;
+}
+
+/* ── Cyber button shimmer ── */
+.cyber-button { position: relative; overflow: hidden; transition: all 0.2s cubic-bezier(0.4,0,0.2,1); }
+.cyber-button::before {
+  content:''; position:absolute; top:0; left:-100%; width:100%; height:100%;
+  background: linear-gradient(90deg,transparent,rgba(255,255,255,0.15),transparent);
+  transition: transform 0.6s ease; pointer-events:none;
+}
+.cyber-button:hover::before { transform: translateX(200%); }
+
+/* ── Float ── */
 @keyframes floatSubtle {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
 }
+.animate-float { animation: floatSubtle 4.5s ease-in-out infinite; }
 
-.animate-float {
-  animation: floatSubtle 4.5s ease-in-out infinite;
-}
-
-/* Depth Audio Frequency Waveform */
+/* ── Wave bars ── */
 @keyframes waveFrequency {
-  0%, 100% {
-    height: 6px;
-  }
-  50% {
-    height: 22px;
-  }
+  0%, 100% { height: 6px; }
+  50%       { height: 22px; }
 }
+.wave-bar { animation: waveFrequency 1.2s ease-in-out infinite; }
 
-.wave-bar {
-  animation: waveFrequency 1.2s ease-in-out infinite;
-}
-
-.text-glow {
-  text-shadow: 0 0 14px rgba(34, 211, 238, 0.6);
-}
-
-.text-gold {
-  color: #fbbf24;
-  text-shadow: 0 0 12px rgba(251, 191, 36, 0.5);
-}
-
-/* Custom scrollbars */
-::-webkit-scrollbar {
-  width: 8px;
-}
-::-webkit-scrollbar-track {
-  background: #050b14;
-}
-::-webkit-scrollbar-thumb {
-  background: #164e63;
-  border-radius: 4px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #06b6d4;
+/* ── Nemo progress loader ring ── */
+@keyframes nemoSpin {
+  to { transform: rotate(360deg); }
 }

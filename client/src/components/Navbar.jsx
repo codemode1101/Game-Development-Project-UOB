@@ -21,22 +21,21 @@ export const Navbar = () => {
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-amber-900/30" style={{ background: 'rgba(2,6,23,0.85)', backdropFilter: 'blur(20px)' }}>
+    <header className="sticky top-0 z-40 w-full border-b glass-panel" style={{ borderColor:'rgba(255,107,53,0.2)' }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         {/* Brand / Logo */}
         <Link to="/" className="flex items-center space-x-3 group" onClick={playMicroGlitch}>
-          <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-amber-600 via-yellow-400 to-amber-300 flex items-center justify-center shadow-lg shadow-amber-500/40 group-hover:scale-105 transition-transform animate-death-star-pulse">
-            <Fish className="w-6 h-6 text-slate-900 fill-current" />
+          <div className="w-10 h-10 rounded-xl flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform animate-coral-pulse"
+            style={{ background:'linear-gradient(135deg,#ff6b35,#ff8c42)', boxShadow:'0 4px 20px rgba(255,107,53,0.3)' }}>
+            <Fish className="w-6 h-6 text-white fill-current" />
           </div>
           <div>
-            <span
-              className="text-xl font-black tracking-wider text-sw-gold animate-lightsaber-glow"
-              style={{ fontFamily: "'Orbitron', monospace" }}
-            >
+            <span className="text-xl font-black tracking-tight animate-fish-glow" style={{ color:'#ff6b35' }}>
               FISH HUNTER
             </span>
-            <span className="hidden sm:inline-block ml-2 text-xs px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 font-mono">
-              GALACTIC
+            <span className="hidden sm:inline-block ml-2 text-xs px-2 py-0.5 rounded-full font-mono"
+              style={{ background:'rgba(0,212,232,0.15)', border:'1px solid rgba(0,212,232,0.35)', color:'#00d4e8' }}>
+              CIS045-3
             </span>
           </div>
         </Link>
@@ -140,7 +139,8 @@ export const Navbar = () => {
               </Link>
               <Link
                 to="/register"
-                className="px-3 sm:px-4 py-2 text-sm font-bold text-slate-900 bg-gradient-to-r from-amber-400 to-yellow-300 hover:from-yellow-300 hover:to-amber-300 rounded-lg shadow-md shadow-amber-500/30 transition-all hover:scale-105"
+                className="px-3 sm:px-4 py-2 text-sm font-bold text-white rounded-lg shadow-md transition-all hover:scale-105"
+                style={{ background:'linear-gradient(135deg,#ff6b35,#ff8c42)', boxShadow:'0 4px 16px rgba(255,107,53,0.3)' }}
               >
                 Register
               </Link>
