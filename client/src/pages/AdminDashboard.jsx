@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { adminApi } from '../api/adminApi';
 import { useAuth } from '../hooks/useAuth';
+import { audioManager } from '../utils/audio';
 import {
   ShieldCheck,
   Server,
@@ -14,6 +15,9 @@ import {
   CheckCircle,
   AlertCircle,
   Sparkles,
+  Music,
+  Upload,
+  Play,
 } from 'lucide-react';
 
 export const AdminDashboard = () => {
@@ -24,17 +28,23 @@ export const AdminDashboard = () => {
   const [actionMsg, setActionMsg] = useState(null);
   const [clearingCache, setClearingCache] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
+  const [tracks, setTracks] = useState([]);
+  const [trackTitle, setTrackTitle] = useState('');
+  const [selectedAudioFile, setSelectedAudioFile] = useState(null);
+  const [uploadingMusic, setUploadingMusic] = useState(false);
 
   const loadData = async () => {
     try {
       setRefreshing(true);
-      const [statsRes, usersRes] = await Promise.all([
+      const [statsRes, usersRes, musicRes] = await Promise.all([
         adminApi.getStats(),
         adminApi.getUsers(1, 50),
+        adminApi.listMusic(),
       ]);
       // Guard against undefined / network errors before reading .success
       if (statsRes?.success) setStats(statsRes.stats);
       if (usersRes?.success) setUsers(usersRes.users ?? []);
+      if (musicRes?.success) setTracks(musicRes.tracks ?? []);
     } catch (err) {
       setActionMsg({ type: 'error', text: err?.response?.data?.message || err.message || 'Failed to fetch admin telemetry' });
     } finally {
@@ -78,6 +88,67 @@ export const AdminDashboard = () => {
       setActionMsg({ type: 'error', text: err?.response?.data?.message || err.message || 'Failed to clear cache' });
     } finally {
       setClearingCache(false);
+    }
+  };
+
+  const handleUploadMusic = async (e) => {
+    e.preventDefault();
+    if (!selectedAudioFile || !trackTitle.trim()) {
+      setActionMsg({ type: 'error', text: 'Please select an audio file and enter a song title.' });
+      return;
+    }
+    if (selectedAudioFile.size > 10 * 1024 * 1024) {
+      setActionMsg({ type: 'error', text: 'Audio file must be 10MB or smaller.' });
+      return;
+    }
+    try {
+      setUploadingMusic(true);
+      const dataUrl = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(new Error('Failed to read audio file'));
+        reader.readAsDataURL(selectedAudioFile);
+      });
+      const res = await adminApi.uploadMusic(trackTitle.trim(), dataUrl, true);
+      if (res?.success) {
+        audioManager.setCustomTrack(res.track);
+        setTrackTitle('');
+        setSelectedAudioFile(null);
+        await loadData();
+        setActionMsg({ type: 'success', text: res.message || 'Song uploaded and activated!' });
+        setTimeout(() => setActionMsg(null), 4000);
+      }
+    } catch (err) {
+      setActionMsg({ type: 'error', text: err?.response?.data?.message || err.message || 'Failed to upload song' });
+    } finally {
+      setUploadingMusic(false);
+    }
+  };
+
+  const handleActivateMusic = async (id) => {
+    try {
+      const res = await adminApi.activateMusic(id);
+      if (res?.success) {
+        audioManager.setCustomTrack(res.track || null);
+        await loadData();
+        setActionMsg({ type: 'success', text: res.message || 'Active BGM updated!' });
+        setTimeout(() => setActionMsg(null), 4000);
+      }
+    } catch (err) {
+      setActionMsg({ type: 'error', text: err?.response?.data?.message || err.message || 'Failed to switch song' });
+    }
+  };
+
+  const handleDeleteMusic = async (id) => {
+    try {
+      const res = await adminApi.deleteMusic(id);
+      if (res?.success) {
+        await loadData();
+        setActionMsg({ type: 'success', text: res.message || 'Song deleted.' });
+        setTimeout(() => setActionMsg(null), 4000);
+      }
+    } catch (err) {
+      setActionMsg({ type: 'error', text: err?.response?.data?.message || err.message || 'Failed to delete song' });
     }
   };
 
@@ -220,6 +291,112 @@ export const AdminDashboard = () => {
           </p>
           <p className="text-xs text-slate-500">Node process heap</p>
         </div>
+      </div>
+
+      {/* Global BGM & Music Studio */}
+      <div className="glass-panel ios-squircle p-6 space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/15 pb-4">
+          <div>
+            <h2 className="text-lg font-bold text-white flex items-center space-x-2">
+              <Music className="w-5 h-5 text-nemo-coral" />
+              <span>Global BGM &amp; Music Studio</span>
+            </h2>
+            <p className="text-xs text-sky-100/75 mt-1">
+              Upload an MP3/WAV/OGG track and switch the looping background melody heard across the site.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => handleActivateMusic('default')}
+            className={`px-3.5 py-2 rounded-full text-xs font-semibold transition-all border ${
+              !tracks.some((t) => t.isActive)
+                ? 'bg-emerald-500/20 text-emerald-200 border-emerald-400/50'
+                : 'bg-white/10 hover:bg-white/20 text-white border-white/20'
+            }`}
+          >
+            {!tracks.some((t) => t.isActive) ? 'Active: Built-in Ocean Melody' : 'Use Built-in Ocean Melody'}
+          </button>
+        </div>
+
+        {/* Upload Form */}
+        <form onSubmit={handleUploadMusic} className="grid grid-cols-1 md:grid-cols-3 gap-3 items-end">
+          <div>
+            <label className="block text-xs font-mono text-sky-200 mb-1">Song Title</label>
+            <input
+              type="text"
+              value={trackTitle}
+              onChange={(e) => setTrackTitle(e.target.value)}
+              placeholder="e.g. Coral Reef Chill Mix"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/60 border border-white/20 text-white text-sm focus:outline-none focus:border-cyan-400"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-mono text-sky-200 mb-1">Audio File (MP3 / WAV / OGG, max 10MB)</label>
+            <input
+              type="file"
+              accept="audio/*"
+              onChange={(e) => {
+                const f = e.target.files?.[0] || null;
+                setSelectedAudioFile(f);
+                if (f && !trackTitle) {
+                  setTrackTitle(f.name.replace(/\.[^/.]+$/, ''));
+                }
+              }}
+              className="w-full text-xs text-sky-100 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-cyan-500/25 file:text-cyan-200 hover:file:bg-cyan-500/35 cursor-pointer"
+            />
+          </div>
+          <button
+            type="submit"
+            disabled={uploadingMusic}
+            className="flex items-center justify-center space-x-2 px-5 py-2.5 rounded-xl font-bold text-sm text-white transition-all hover:scale-[1.02] active:scale-95 disabled:opacity-50"
+            style={{ background: 'linear-gradient(135deg, #ff6b35, #ff8c42)' }}
+          >
+            <Upload className="w-4 h-4" />
+            <span>{uploadingMusic ? 'Uploading...' : 'Upload & Play Song'}</span>
+          </button>
+        </form>
+
+        {/* Uploaded Songs List */}
+        {tracks.length > 0 && (
+          <div className="space-y-2 pt-2">
+            {tracks.map((t) => (
+              <div
+                key={t._id}
+                className="flex items-center justify-between px-4 py-3 rounded-2xl bg-slate-900/45 border border-white/15"
+              >
+                <div className="flex items-center space-x-3 min-w-0">
+                  <Music className={`w-4 h-4 flex-shrink-0 ${t.isActive ? 'text-emerald-400 animate-bounce' : 'text-sky-300'}`} />
+                  <span className="text-sm font-semibold text-white truncate">{t.title}</span>
+                  {t.isActive && (
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
+                      PLAYING
+                    </span>
+                  )}
+                </div>
+                <div className="flex items-center space-x-2 flex-shrink-0">
+                  {!t.isActive && (
+                    <button
+                      type="button"
+                      onClick={() => handleActivateMusic(t._id)}
+                      className="flex items-center space-x-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-cyan-500/20 hover:bg-cyan-500/35 text-cyan-200 border border-cyan-400/40 transition-all"
+                    >
+                      <Play className="w-3 h-3 fill-current" />
+                      <span>Play</span>
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => handleDeleteMusic(t._id)}
+                    className="p-1.5 rounded-lg text-rose-300 hover:bg-rose-500/20 border border-transparent hover:border-rose-400/40 transition-all"
+                    title="Delete track"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* User Directory & RBAC Management Table */}
