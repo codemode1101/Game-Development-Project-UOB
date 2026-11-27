@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
-import { Heart, Lock, User, Mail, AlertCircle, ArrowRight, Loader2, ShieldCheck } from 'lucide-react';
+import { Fish, Lock, User, Mail, AlertCircle, ArrowRight, Loader2 } from 'lucide-react';
 
 export const Register = () => {
   const [username, setUsername] = useState('');
@@ -51,17 +51,17 @@ export const Register = () => {
 
   return (
     <div className="min-h-[80vh] flex items-center justify-center px-4 py-12">
-      <div className="w-full max-w-md space-y-6 glass-panel-glow p-8 rounded-2xl border border-rose-500/30">
+      <div className="w-full max-w-md space-y-6 glass-panel-glow p-8 rounded-2xl border border-cyan-500/30">
         {/* Header */}
         <div className="text-center space-y-2">
-          <div className="inline-flex w-12 h-12 rounded-xl bg-rose-500/20 text-rose-400 items-center justify-center mb-2">
-            <Heart className="w-6 h-6 fill-current animate-pulse-fast" />
+          <div className="inline-flex w-12 h-12 rounded-xl bg-cyan-500/20 text-cyan-400 items-center justify-center mb-2">
+            <Fish className="w-6 h-6 fill-current animate-pulse-fast" />
           </div>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
             Create Profile
           </h2>
           <p className="text-xs sm:text-sm text-slate-400">
-            Join the global Heart Hunter leaderboards and save your records
+            Join the global Fish Hunter leaderboards and save your career records
           </p>
         </div>
 
@@ -86,8 +86,8 @@ export const Register = () => {
                 required
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
-                placeholder="e.g. HeartStriker"
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-900/80 border border-slate-700 focus:border-rose-500 focus:ring-1 focus:ring-rose-500 text-sm text-white placeholder-slate-500 outline-none transition-all"
+                placeholder="e.g. FishStriker"
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-900/80 border border-slate-700 focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 text-sm text-white placeholder-slate-500 outline-none transition-all"
               />
             </div>
           </div>
@@ -104,7 +104,7 @@ export const Register = () => {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="player@example.com"
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-900/80 border border-slate-700 focus:border-rose-500 focus:ring-1 focus:ring-rose-500 text-sm text-white placeholder-slate-500 outline-none transition-all"
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-900/80 border border-slate-700 focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 text-sm text-white placeholder-slate-500 outline-none transition-all"
               />
             </div>
           </div>
@@ -121,7 +121,7 @@ export const Register = () => {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Minimum 6 characters"
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-900/80 border border-slate-700 focus:border-rose-500 focus:ring-1 focus:ring-rose-500 text-sm text-white placeholder-slate-500 outline-none transition-all"
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-900/80 border border-slate-700 focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 text-sm text-white placeholder-slate-500 outline-none transition-all"
               />
             </div>
           </div>
@@ -138,7 +138,7 @@ export const Register = () => {
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 placeholder="Repeat password"
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-900/80 border border-slate-700 focus:border-rose-500 focus:ring-1 focus:ring-rose-500 text-sm text-white placeholder-slate-500 outline-none transition-all"
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-900/80 border border-slate-700 focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 text-sm text-white placeholder-slate-500 outline-none transition-all"
               />
             </div>
           </div>
@@ -146,7 +146,7 @@ export const Register = () => {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full flex items-center justify-center gap-2 py-3 rounded-xl font-bold text-white bg-gradient-to-r from-rose-600 to-rose-500 hover:from-rose-500 hover:to-rose-400 shadow-lg shadow-rose-600/30 transition-all hover:scale-[1.02] disabled:opacity-50"
+            className="w-full flex items-center justify-center gap-2 py-3 rounded-xl font-bold text-white bg-gradient-to-r from-cyan-600 via-teal-500 to-sky-500 hover:from-cyan-500 hover:to-sky-400 shadow-lg shadow-cyan-600/30 transition-all hover:scale-[1.02] disabled:opacity-50"
           >
             {submitting ? (
               <Loader2 className="w-5 h-5 animate-spin" />
@@ -162,7 +162,7 @@ export const Register = () => {
         {/* Footer Link */}
         <p className="text-center text-xs text-slate-400">
           Already registered?{' '}
-          <Link to="/login" className="text-rose-400 font-semibold hover:underline">
+          <Link to="/login" className="text-cyan-400 font-semibold hover:underline">
             Sign in here
           </Link>
         </p>

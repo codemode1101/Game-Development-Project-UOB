@@ -8,7 +8,7 @@ import { ScoreBoard } from '../components/ScoreBoard';
 import { LivesDisplay } from '../components/LivesDisplay';
 import { StreakBadge } from '../components/StreakBadge';
 import { GameOverModal } from '../components/GameOverModal';
-import { Play as PlayIcon, AlertCircle, CheckCircle, XCircle, Clock, Loader2, Sparkles } from 'lucide-react';
+import { Play as PlayIcon, AlertCircle, CheckCircle, XCircle, Clock, Loader2, Fish, Sparkles } from 'lucide-react';
 
 export const Play = () => {
   const { user } = useAuth();
@@ -62,7 +62,7 @@ export const Play = () => {
   // Timer expiration handler
   const handleTimerExpire = useCallback(() => {
     if (submitting || !gameState || !currentRound || currentRound.answered) return;
-    // Submitting an invalid digit (e.g. -1 or trigger check) signals timeout on server
+    // Submitting an invalid digit (-1) signals timeout on server
     submitAnswer(-1).catch((err) => {
       console.warn('Timer expiration submission error:', err.message);
     });
@@ -89,17 +89,17 @@ export const Play = () => {
   if (!gameState || gameState.status === 'completed') {
     return (
       <div className="max-w-2xl mx-auto px-4 py-12 flex flex-col items-center justify-center min-h-[75vh] text-center space-y-6">
-        <div className="w-20 h-20 rounded-3xl bg-rose-500/20 border-2 border-rose-500/40 text-rose-400 flex items-center justify-center shadow-xl shadow-rose-500/20">
-          <PlayIcon className="w-10 h-10 fill-current animate-pulse-fast ml-1" />
+        <div className="w-20 h-20 rounded-3xl bg-cyan-500/20 border-2 border-cyan-500/40 text-cyan-400 flex items-center justify-center shadow-xl shadow-cyan-500/20">
+          <Fish className="w-10 h-10 fill-current animate-pulse-fast ml-0.5" />
         </div>
 
         <div className="space-y-2">
           <h1 className="text-3xl sm:text-4xl font-extrabold text-white">
-            HEART HUNTER ARENA
+            FISH HUNTER ARENA
           </h1>
           <p className="text-sm sm:text-base text-slate-400 max-w-md mx-auto">
-            Ready to test your pattern recognition speed? Complete 10 rounds,
-            scale through 3 difficulty tiers, and beat the high scores!
+            Ready to test your numerical deduction in the deep ocean? Count the target fish or solve
+            the equation across 10 rounds to climb the leaderboard!
           </p>
         </div>
 
@@ -113,14 +113,14 @@ export const Play = () => {
         <button
           onClick={startNewGame}
           disabled={loading}
-          className="flex items-center gap-3 px-8 py-4 rounded-xl font-bold text-lg text-white bg-gradient-to-r from-rose-600 to-rose-500 hover:from-rose-500 hover:to-rose-400 shadow-xl shadow-rose-600/30 transition-all hover:scale-105 disabled:opacity-50"
+          className="flex items-center gap-3 px-8 py-4 rounded-xl font-bold text-lg text-white bg-gradient-to-r from-cyan-600 via-teal-500 to-sky-500 hover:from-cyan-500 hover:to-sky-400 shadow-xl shadow-cyan-600/30 transition-all hover:scale-105 disabled:opacity-50"
         >
           {loading ? (
             <Loader2 className="w-6 h-6 animate-spin" />
           ) : (
             <>
               <PlayIcon className="w-5 h-5 fill-current" />
-              <span>START NEW GAME</span>
+              <span>START EXPEDITION</span>
             </>
           )}
         </button>
@@ -159,7 +159,7 @@ export const Play = () => {
 
       {/* Interactive Play Arena */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
-        {/* Left Column: Heart Puzzle Image */}
+        {/* Left Column: Fish Puzzle Image */}
         <div className="space-y-3">
           {currentRound ? (
             <PuzzleImage
@@ -168,7 +168,7 @@ export const Play = () => {
             />
           ) : (
             <div className="h-[280px] rounded-2xl glass-panel flex items-center justify-center">
-              <Loader2 className="w-8 h-8 animate-spin text-rose-500" />
+              <Loader2 className="w-8 h-8 animate-spin text-cyan-400" />
             </div>
           )}
 
@@ -198,7 +198,7 @@ export const Play = () => {
               Select Your Answer
             </h3>
             <p className="text-xs text-slate-400">
-              Count the target hearts or compute the formula value
+              Count the fish or determine the missing equation digit
             </p>
           </div>
 

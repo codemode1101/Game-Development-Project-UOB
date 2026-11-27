@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
-import { Heart, Lock, User, AlertCircle, ArrowRight, Zap, Loader2 } from 'lucide-react';
+import { Fish, Lock, User, AlertCircle, ArrowRight, Zap, Loader2 } from 'lucide-react';
 
 export const Login = () => {
   const [usernameOrEmail, setUsernameOrEmail] = useState('');
@@ -49,17 +49,17 @@ export const Login = () => {
 
   return (
     <div className="min-h-[80vh] flex items-center justify-center px-4 py-12">
-      <div className="w-full max-w-md space-y-6 glass-panel-glow p-8 rounded-2xl border border-rose-500/30">
+      <div className="w-full max-w-md space-y-6 glass-panel-glow p-8 rounded-2xl border border-cyan-500/30">
         {/* Header */}
         <div className="text-center space-y-2">
-          <div className="inline-flex w-12 h-12 rounded-xl bg-rose-500/20 text-rose-400 items-center justify-center mb-2">
-            <Heart className="w-6 h-6 fill-current animate-pulse-fast" />
+          <div className="inline-flex w-12 h-12 rounded-xl bg-cyan-500/20 text-cyan-400 items-center justify-center mb-2">
+            <Fish className="w-6 h-6 fill-current animate-pulse-fast" />
           </div>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
-            Welcome Back
+            Operative Login
           </h2>
           <p className="text-xs sm:text-sm text-slate-400">
-            Sign in to your Heart Hunter profile to track your rankings
+            Sign in to your Fish Hunter profile to record and track your ocean rankings
           </p>
         </div>
 
@@ -84,8 +84,8 @@ export const Login = () => {
                 required
                 value={usernameOrEmail}
                 onChange={(e) => setUsernameOrEmail(e.target.value)}
-                placeholder="e.g. NeoHunter or player@domain.com"
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-900/80 border border-slate-700 focus:border-rose-500 focus:ring-1 focus:ring-rose-500 text-sm text-white placeholder-slate-500 outline-none transition-all"
+                placeholder="e.g. OceanHunter or diver@domain.com"
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-900/80 border border-slate-700 focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 text-sm text-white placeholder-slate-500 outline-none transition-all"
               />
             </div>
           </div>
@@ -102,7 +102,7 @@ export const Login = () => {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-900/80 border border-slate-700 focus:border-rose-500 focus:ring-1 focus:ring-rose-500 text-sm text-white placeholder-slate-500 outline-none transition-all"
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-900/80 border border-slate-700 focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 text-sm text-white placeholder-slate-500 outline-none transition-all"
               />
             </div>
           </div>
@@ -110,7 +110,7 @@ export const Login = () => {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full flex items-center justify-center gap-2 py-3 rounded-xl font-bold text-white bg-gradient-to-r from-rose-600 to-rose-500 hover:from-rose-500 hover:to-rose-400 shadow-lg shadow-rose-600/30 transition-all hover:scale-[1.02] disabled:opacity-50"
+            className="w-full flex items-center justify-center gap-2 py-3 rounded-xl font-bold text-white bg-gradient-to-r from-cyan-600 via-teal-500 to-sky-500 hover:from-cyan-500 hover:to-sky-400 shadow-lg shadow-cyan-600/30 transition-all hover:scale-[1.02] disabled:opacity-50"
           >
             {submitting ? (
               <Loader2 className="w-5 h-5 animate-spin" />
@@ -147,7 +147,7 @@ export const Login = () => {
           Don't have an account yet?{' '}
           <Link
             to="/register"
-            className="text-rose-400 font-semibold hover:underline"
+            className="text-cyan-400 font-semibold hover:underline"
           >
             Create an account
           </Link>

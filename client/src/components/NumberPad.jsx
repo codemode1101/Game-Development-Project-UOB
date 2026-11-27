@@ -45,7 +45,7 @@ export const NumberPad = ({
             ? 'bg-slate-900/40 text-slate-600 border border-slate-800 line-through cursor-not-allowed opacity-40'
             : disabled
             ? 'bg-slate-800/50 text-slate-400 border border-slate-700/50 cursor-not-allowed opacity-60'
-            : 'bg-gradient-to-b from-slate-800 to-slate-900 text-white hover:text-rose-300 border border-slate-700 hover:border-rose-500 shadow-md hover:shadow-rose-500/20 hover:-translate-y-0.5'
+            : 'bg-gradient-to-b from-slate-800 to-slate-900 text-white hover:text-cyan-300 border border-slate-700 hover:border-cyan-500 shadow-md hover:shadow-cyan-500/20 hover:-translate-y-0.5'
         }`}
       >
         <span>{digit}</span>
@@ -97,7 +97,7 @@ export const NumberPad = ({
         {/* Spacer / Keyboard Info */}
         <div className="h-14 sm:h-16 rounded-xl flex flex-col items-center justify-center text-[10px] text-slate-500 font-mono border border-slate-800/40 bg-slate-900/30">
           <span>KEYPAD</span>
-          <span className="text-slate-400">[0-9]</span>
+          <span className="text-cyan-400 font-semibold">[0-9]</span>
         </div>
       </div>
     </div>

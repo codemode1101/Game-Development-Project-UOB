@@ -11,7 +11,7 @@ import { Profile } from './pages/Profile';
 
 function App() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#0b0a12] text-slate-100">
+    <div className="min-h-screen flex flex-col bg-[#050b14] text-slate-100">
       <Navbar />
       <main className="flex-1">
         <Routes>
@@ -40,8 +40,8 @@ function App() {
       </main>
 
       {/* Global Footer */}
-      <footer className="border-t border-slate-900 py-6 text-center text-xs text-slate-600 font-mono">
-        <p>Heart Hunter &copy; 2026 &bull; University of Bedfordshire &bull; MERN Architecture</p>
+      <footer className="border-t border-slate-900/80 py-6 text-center text-xs text-slate-500 font-mono">
+        <p>Fish Hunter &copy; 2026 &bull; University of Bedfordshire &bull; CIS045-3 Distributed Service Architectures</p>
       </footer>
     </div>
   );
