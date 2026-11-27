@@ -1,13 +1,23 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
-import { Fish, Trophy, User, LogOut, Play, Waves } from 'lucide-react';
+import { Fish, Trophy, User, LogOut, Play, Volume2, VolumeX } from 'lucide-react';
+import { audioManager } from '../utils/audio';
 
 export const Navbar = () => {
   const { user, isAuthenticated, isGuest, logout } = useAuth();
   const location = useLocation();
+  const [muted, setMuted] = useState(audioManager.isMuted());
 
   const isActive = (path) => location.pathname === path;
+
+  const handleToggleSound = () => {
+    const isNowMuted = audioManager.toggleMute();
+    setMuted(isNowMuted);
+    if (!isNowMuted) {
+      audioManager.playBubble();
+    }
+  };
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-cyan-900/30 glass-panel">
@@ -52,6 +62,15 @@ export const Navbar = () => {
             <Trophy className="w-4 h-4 text-amber-400" />
             <span>Leaderboard</span>
           </Link>
+
+          {/* Audio Sound Toggle */}
+          <button
+            onClick={handleToggleSound}
+            title={muted ? 'Unmute Audio' : 'Mute Audio'}
+            className="p-2 rounded-lg text-slate-400 hover:text-cyan-300 hover:bg-slate-800/60 transition-colors"
+          >
+            {muted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4 text-cyan-400" />}
+          </button>
 
           {isAuthenticated ? (
             <>
