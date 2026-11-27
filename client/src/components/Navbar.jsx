@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
-import { Fish, Trophy, User, LogOut, Play, Volume2, VolumeX } from 'lucide-react';
+import { Fish, Trophy, User, LogOut, Play, Volume2, VolumeX, ShieldCheck } from 'lucide-react';
 import { audioManager } from '../utils/audio';
 
 export const Navbar = () => {
@@ -63,6 +63,21 @@ export const Navbar = () => {
             <span>Leaderboard</span>
           </Link>
 
+          {/* Admin Command Center Link (Only visible if role === 'admin') */}
+          {user?.role === 'admin' && (
+            <Link
+              to="/admin"
+              className={`flex items-center space-x-2 px-3 sm:px-4 py-2 rounded-lg text-sm font-medium transition-all ${
+                isActive('/admin')
+                  ? 'bg-gradient-to-r from-cyan-600/30 to-blue-600/30 text-cyan-300 border border-cyan-400/50 shadow-md shadow-cyan-500/20'
+                  : 'text-cyan-400 hover:text-cyan-200 hover:bg-cyan-950/40 border border-cyan-800/50'
+              }`}
+            >
+              <ShieldCheck className="w-4 h-4 text-cyan-400 animate-pulse" />
+              <span className="font-semibold">Admin</span>
+            </Link>
+          )}
+
           {/* Audio Sound Toggle */}
           <button
             onClick={handleToggleSound}
@@ -84,11 +99,15 @@ export const Navbar = () => {
               >
                 <User className="w-4 h-4 text-teal-400" />
                 <span className="max-w-[100px] truncate">{user?.username}</span>
-                {isGuest && (
+                {user?.role === 'admin' ? (
+                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 font-bold font-mono">
+                    ADMIN
+                  </span>
+                ) : isGuest ? (
                   <span className="text-[10px] px-1.5 py-0.5 rounded bg-yellow-500/20 text-yellow-300 border border-yellow-500/30">
                     Guest
                   </span>
-                )}
+                ) : null}
               </Link>
 
               <button
