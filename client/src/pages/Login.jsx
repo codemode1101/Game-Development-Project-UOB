@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
-import { Fish, Lock, User, AlertCircle, ArrowRight, Zap, Loader2 } from 'lucide-react';
+import { Fish, Lock, User, AlertCircle, ArrowRight, Zap, Loader2, ShieldCheck } from 'lucide-react';
 
 export const Login = () => {
+  const [activeTab, setActiveTab] = useState('player'); // 'player' | 'admin'
   const [usernameOrEmail, setUsernameOrEmail] = useState('');
   const [password, setPassword] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -25,8 +26,12 @@ export const Login = () => {
     try {
       setSubmitting(true);
       setErrorMsg('');
-      await login({ usernameOrEmail, password });
-      navigate(from, { replace: true });
+      const res = await login({ usernameOrEmail, password });
+      if (res?.user?.role === 'admin' || activeTab === 'admin') {
+        navigate('/admin', { replace: true });
+      } else {
+        navigate(from, { replace: true });
+      }
     } catch (err) {
       setErrorMsg(err.message || 'Login failed. Please check your credentials.');
     } finally {
@@ -52,14 +57,47 @@ export const Login = () => {
       <div className="w-full max-w-md space-y-6 glass-panel-glow p-8 rounded-2xl border border-cyan-500/30">
         {/* Header */}
         <div className="text-center space-y-2">
+          {/* Operative vs Admin Tab Switcher */}
+          <div className="flex rounded-xl bg-slate-900/80 p-1 border border-slate-800 mb-4">
+            <button
+              type="button"
+              onClick={() => setActiveTab('player')}
+              className={`flex-1 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                activeTab === 'player'
+                  ? 'bg-gradient-to-r from-cyan-600 to-teal-500 text-white shadow-md'
+                  : 'text-slate-400 hover:text-white'
+              }`}
+            >
+              Player Login
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab('admin')}
+              className={`flex-1 py-1.5 rounded-lg text-xs font-semibold flex items-center justify-center space-x-1.5 transition-all ${
+                activeTab === 'admin'
+                  ? 'bg-gradient-to-r from-cyan-500/30 to-blue-600/30 text-cyan-300 border border-cyan-400/40 shadow-md'
+                  : 'text-slate-400 hover:text-white'
+              }`}
+            >
+              <ShieldCheck className="w-3.5 h-3.5 text-cyan-400" />
+              <span>Admin Portal</span>
+            </button>
+          </div>
+
           <div className="inline-flex w-12 h-12 rounded-xl bg-cyan-500/20 text-cyan-400 items-center justify-center mb-2">
-            <Fish className="w-6 h-6 fill-current animate-pulse-fast" />
+            {activeTab === 'admin' ? (
+              <ShieldCheck className="w-6 h-6 text-cyan-400" />
+            ) : (
+              <Fish className="w-6 h-6 fill-current animate-pulse-fast" />
+            )}
           </div>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
-            Operative Login
+            {activeTab === 'admin' ? 'Administrator Login' : 'Operative Login'}
           </h2>
           <p className="text-xs sm:text-sm text-slate-400">
-            Sign in to your Fish Hunter profile to record and track your ocean rankings
+            {activeTab === 'admin'
+              ? 'Enter administrative credentials for privileged telemetry & RBAC oversight'
+              : 'Sign in to your Fish Hunter profile to record and track your ocean rankings'}
           </p>
         </div>
 
