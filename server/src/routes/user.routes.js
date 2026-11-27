@@ -7,5 +7,6 @@ router.use(requireAuth);
 
 router.get('/me/history', userCtrl.getHistory);
 router.get('/me/profile', userCtrl.getProfile);
+router.patch('/me/avatar', userCtrl.updateAvatar);
 
 module.exports = router;
