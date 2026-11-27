@@ -132,8 +132,8 @@ export const PageTransitionLoader = () => {
         </div>
 
         {/* Academic Sub-label */}
-        <p className="text-[11px] font-mono text-slate-500 pt-3 border-t border-slate-800/80">
-          CORAL SEA &bull; UOB CIS045-3 &bull; THE GREAT BARRIER FISH PROTOCOL
+        <p className="text-[11px] font-mono text-sky-200/70 pt-3 border-t border-sky-400/20">
+          DEVELOPED BY T.VENUJAN &bull; UOB CIS045-3 &bull; THE GREAT BARRIER FISH PROTOCOL
         </p>
       </div>
     </div>

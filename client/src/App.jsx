@@ -56,8 +56,8 @@ function App() {
       </main>
 
       {/* Global Footer */}
-      <footer className="border-t border-slate-900/80 py-6 text-center text-xs text-slate-500 font-mono">
-        <p>Fish Hunter &copy; 2026 &bull; University of Bedfordshire &bull; CIS045-3 Distributed Service Architectures</p>
+      <footer className="border-t border-sky-400/20 py-6 text-center text-xs text-sky-100/80 font-mono relative z-10 bg-[#001836]/60 backdrop-blur-md">
+        <p>Fish Hunter &copy; 2026 &bull; Developed by <span className="text-nemo-coral font-bold">T.Venujan</span> &bull; University of Bedfordshire &bull; CIS045-3 Distributed Service Architectures</p>
       </footer>
     </div>
   );

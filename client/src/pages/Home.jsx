@@ -42,7 +42,7 @@ export const Home = () => {
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider border"
           style={{ background:'rgba(255,107,53,0.1)', borderColor:'rgba(255,107,53,0.35)', color:'#ff8c42' }}>
           <Fish className="w-3.5 h-3.5" style={{ color:'#ff6b35' }} />
-          <span>University of Bedfordshire &bull; CIS045-3 &bull; P. Sherman, 42 Wallaby Way</span>
+          <span>Developed by T.Venujan &bull; University of Bedfordshire &bull; CIS045-3</span>
         </div>
 
         {/* Title — Finding Nemo Poster Style */}
