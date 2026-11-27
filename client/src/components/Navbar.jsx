@@ -30,12 +30,12 @@ export const Navbar = () => {
             <Fish className="w-6 h-6 text-white fill-current" />
           </div>
           <div>
-            <span className="text-xl font-black tracking-tight animate-fish-glow" style={{ color:'#ff6b35' }}>
-              FISH HUNTER
+            <span className="text-xl font-nemo tracking-wide text-white drop-shadow-[0_2px_8px_rgba(0,140,255,0.5)]">
+              FISH <span className="text-nemo-coral">HUNTER</span>
             </span>
-            <span className="hidden sm:inline-block ml-2 text-xs px-2 py-0.5 rounded-full font-mono"
-              style={{ background:'rgba(0,212,232,0.15)', border:'1px solid rgba(0,212,232,0.35)', color:'#00d4e8' }}>
-              CIS045-3
+            <span className="hidden sm:inline-block ml-2 text-xs px-2 py-0.5 rounded-full font-nemo-sub"
+              style={{ background:'rgba(56,189,248,0.18)', border:'1px solid rgba(56,189,248,0.4)', color:'#7dd3fc' }}>
+              NEMO EDITION
             </span>
           </div>
         </Link>

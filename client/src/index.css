@@ -3,95 +3,137 @@
 @tailwind utilities;
 
 /* ═══════════════════════════════════════════════
-   FINDING NEMO — Deep Ocean Theme
-   Palette:
-     Ocean Deep   #010d1a  #01152b  #012d5a
-     Coral        #ff6b35  #ff8c42  #ffa45b
-     Cyan/Teal    #00d4e8  #00b4cc  #38bdf8
-     Sandy        #f4c842  #e8b800
-     Bubble white rgba(200,240,255,0.5)
+   FINDING NEMO POSTER — Vibrant Tropical Reef Theme
+   Palette from Poster:
+     Surface Sky-Blue  #00b4ff  #008ee6
+     Reef Mid-Blue     #005fa8  #003b73
+     Deep Trench       #001f44
+     Nemo Orange       #ff5a1f  #ff8c42
+     Dory Royal/Yellow #0066ff  #ffd500
+     Coral Purple/Red  #a855f7  #e11d48
+     Poster Title      #ffffff
 ═══════════════════════════════════════════════ */
 
 @layer base {
   body {
-    @apply bg-[#010d1a] text-slate-100 font-['Outfit',sans-serif] antialiased overflow-x-hidden;
+    @apply bg-[#003b73] text-slate-100 font-['Outfit',sans-serif] antialiased overflow-x-hidden;
   }
+}
+
+/* ── Finding Nemo Poster Display Fonts ── */
+.font-nemo {
+  font-family: 'Titan One', 'Fredoka', cursive, sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.font-nemo-sub {
+  font-family: 'Fredoka', 'Outfit', sans-serif;
 }
 
 /* ── Scrollbars ── */
 ::-webkit-scrollbar { width: 8px; }
-::-webkit-scrollbar-track { background: #010d1a; }
-::-webkit-scrollbar-thumb { background: #014474; border-radius: 4px; }
-::-webkit-scrollbar-thumb:hover { background: #00b4cc; }
+::-webkit-scrollbar-track { background: #002347; }
+::-webkit-scrollbar-thumb { background: #008ee6; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #ff5a1f; }
 
-/* ── Glass panels ── */
+/* ── Glass panels tuned for vibrant reef backdrop ── */
 .glass-panel {
-  background: rgba(1, 20, 45, 0.78);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(0, 180, 204, 0.18);
+  background: rgba(0, 28, 61, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  box-shadow: 0 8px 32px rgba(0, 15, 38, 0.35);
 }
+
 .glass-panel-glow {
-  background: rgba(1, 20, 45, 0.88);
-  backdrop-filter: blur(16px);
-  border: 1px solid rgba(0, 212, 232, 0.35);
-  box-shadow: 0 0 30px rgba(0, 180, 204, 0.15);
+  background: rgba(0, 28, 61, 0.82);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(56, 189, 248, 0.42);
+  box-shadow: 0 10px 36px rgba(0, 140, 255, 0.22);
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 .glass-panel-glow:hover {
-  border-color: rgba(0, 212, 232, 0.55);
-  box-shadow: 0 0 40px rgba(0, 180, 204, 0.28);
+  border-color: rgba(255, 140, 66, 0.65);
+  box-shadow: 0 12px 42px rgba(255, 90, 31, 0.25);
 }
 
 /* ── Nemo colour utilities ── */
-.text-nemo-coral  { color: #ff6b35; text-shadow: 0 0 12px rgba(255,107,53,0.5); }
-.text-nemo-cyan   { color: #00d4e8; text-shadow: 0 0 10px rgba(0,212,232,0.4); }
-.text-nemo-sandy  { color: #f4c842; text-shadow: 0 0 10px rgba(244,200,66,0.45); }
-.text-nemo-white  { color: #e0f8ff; }
-.text-glow        { text-shadow: 0 0 14px rgba(0,212,232,0.6); }
+.text-nemo-coral  { color: #ff6b35; text-shadow: 0 2px 14px rgba(255,90,31,0.55); }
+.text-nemo-cyan   { color: #38bdf8; text-shadow: 0 2px 12px rgba(56,189,248,0.5); }
+.text-nemo-sandy  { color: #ffd500; text-shadow: 0 2px 12px rgba(255,213,0,0.5); }
+.text-nemo-white  { color: #ffffff; text-shadow: 0 4px 20px rgba(0, 40, 90, 0.65); }
+.text-glow        { text-shadow: 0 0 16px rgba(56,189,248,0.65); }
 
 /* ── Bubble rise animation ── */
 @keyframes bubbleRise {
-  0%   { transform: translateY(0) scale(0.85);   opacity: 0.1; }
-  20%  { opacity: 0.5; }
-  50%  { transform: translateY(-50vh) translateX(14px) scale(1.05); }
-  80%  { opacity: 0.35; }
-  100% { transform: translateY(-110vh) translateX(-10px) scale(1.15); opacity: 0; }
+  0%   { transform: translateY(0) scale(0.85); opacity: 0.15; }
+  20%  { opacity: 0.6; }
+  50%  { transform: translateY(-50vh) translateX(16px) scale(1.05); }
+  80%  { opacity: 0.4; }
+  100% { transform: translateY(-110vh) translateX(-12px) scale(1.15); opacity: 0; }
 }
 .animate-bubble { animation: bubbleRise linear infinite; }
 
 /* ── Coral pulse glow (like anemone) ── */
 @keyframes coralPulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(255,107,53,0.4); }
-  50%       { box-shadow: 0 0 0 16px rgba(255,107,53,0); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 90, 31, 0.5); }
+  50%       { box-shadow: 0 0 0 18px rgba(255, 90, 31, 0); }
 }
 .animate-coral-pulse { animation: coralPulse 2.2s ease-out infinite; }
 
+/* ── Poster white title underwater float & shimmer ── */
+@keyframes nemoTitleFloat {
+  0%, 100% { transform: translateY(0px); filter: drop-shadow(0 6px 18px rgba(0, 30, 70, 0.6)); }
+  50%       { transform: translateY(-4px); filter: drop-shadow(0 10px 26px rgba(0, 180, 255, 0.45)); }
+}
+.animate-nemo-title { animation: nemoTitleFloat 4s ease-in-out infinite; }
+
 /* ── Neon fish glow ── */
 @keyframes fishGlow {
-  0%, 100% { text-shadow: 0 0 10px #ff6b35, 0 0 25px #ff6b35aa; color: #ff6b35; }
-  50%       { text-shadow: 0 0 22px #ff8c42, 0 0 55px #ff8c42cc;  color: #ffa45b; }
+  0%, 100% { text-shadow: 0 0 12px rgba(255, 107, 53, 0.6), 0 0 24px rgba(255, 90, 31, 0.35); }
+  50%       { text-shadow: 0 0 22px rgba(255, 140, 66, 0.9), 0 0 45px rgba(255, 140, 66, 0.5); }
 }
 .animate-fish-glow { animation: fishGlow 2.5s ease-in-out infinite; }
 
 /* ── Bioluminescent cyan glow ── */
 @keyframes bioGlow {
-  0%, 100% { text-shadow: 0 0 8px #00d4e8, 0 0 20px #00d4e888; }
-  50%       { text-shadow: 0 0 18px #00d4e8, 0 0 45px #00d4e8bb; }
+  0%, 100% { text-shadow: 0 0 8px #38bdf8, 0 0 20px rgba(56,189,248,0.55); }
+  50%       { text-shadow: 0 0 18px #7dd3fc, 0 0 40px rgba(125,211,252,0.75); }
 }
-.animate-bio-glow { animation: bioGlow 2s ease-in-out infinite; }
+.animate-bio-glow { animation: bioGlow 2.2s ease-in-out infinite; }
+
+/* ── Volumetric Sunbeam Sway ── */
+@keyframes sunbeamSway {
+  0%, 100% { transform: rotate(-14deg) skewX(-12deg) translateX(0px); opacity: 0.22; }
+  50%       { transform: rotate(-10deg) skewX(-8deg) translateX(28px); opacity: 0.38; }
+}
+.sunbeam-ray {
+  animation: sunbeamSway 7s ease-in-out infinite;
+  transform-origin: top center;
+}
+
+/* ── Seaweed / Coral Sway ── */
+@keyframes coralSway {
+  0%, 100% { transform: rotate(-3deg) scaleY(1); }
+  50%       { transform: rotate(3.5deg) scaleY(1.03); }
+}
+.animate-coral-sway {
+  animation: coralSway 5.5s ease-in-out infinite;
+  transform-origin: bottom center;
+}
 
 /* ── Water caustic shimmer on surface ── */
 @keyframes surfaceShimmer {
-  0%, 100% { opacity: 0.07; transform: scaleX(1); }
-  50%       { opacity: 0.14; transform: scaleX(1.05); }
+  0%, 100% { opacity: 0.25; transform: scaleX(1); }
+  50%       { opacity: 0.45; transform: scaleX(1.04); }
 }
 .nemo-surface-shimmer {
-  background: linear-gradient(to bottom, rgba(0,220,255,0.12), transparent);
+  background: linear-gradient(to bottom, rgba(165, 243, 252, 0.35), transparent);
   animation: surfaceShimmer 4s ease-in-out infinite;
 }
 
-/* ── Sonar scan line (keeps working in nemo palette) ── */
+/* ── Sonar scan line ── */
 @keyframes sonarSweep {
   0%   { top: 0%;   opacity: 0.8; }
   50%  { opacity: 0.5; }
@@ -99,8 +141,8 @@
 }
 .sonar-scanner {
   position: absolute; left: 0; right: 0; height: 2px;
-  background: linear-gradient(90deg, transparent, #00d4e8, #38bdf8, transparent);
-  box-shadow: 0 0 12px #00d4e8;
+  background: linear-gradient(90deg, transparent, #38bdf8, #ffd500, transparent);
+  box-shadow: 0 0 12px #38bdf8;
   animation: sonarSweep 3.2s ease-in-out infinite;
   pointer-events: none; z-index: 10;
 }
@@ -109,7 +151,7 @@
 .cyber-button { position: relative; overflow: hidden; transition: all 0.2s cubic-bezier(0.4,0,0.2,1); }
 .cyber-button::before {
   content:''; position:absolute; top:0; left:-100%; width:100%; height:100%;
-  background: linear-gradient(90deg,transparent,rgba(255,255,255,0.15),transparent);
+  background: linear-gradient(90deg,transparent,rgba(255,255,255,0.22),transparent);
   transition: transform 0.6s ease; pointer-events:none;
 }
 .cyber-button:hover::before { transform: translateX(200%); }
@@ -127,8 +169,3 @@
   50%       { height: 22px; }
 }
 .wave-bar { animation: waveFrequency 1.2s ease-in-out infinite; }
-
-/* ── Nemo progress loader ring ── */
-@keyframes nemoSpin {
-  to { transform: rotate(360deg); }
-}

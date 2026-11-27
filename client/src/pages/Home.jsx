@@ -44,22 +44,28 @@ export const Home = () => {
           <span>University of Bedfordshire &bull; CIS045-3 &bull; P. Sherman, 42 Wallaby Way</span>
         </div>
 
-        {/* Title */}
-        <div className="space-y-2">
-          <p className="text-sm font-mono tracking-[0.4em] uppercase animate-bio-glow" style={{ color:'#00d4e8' }}>
-            Just keep swimming, just keep swimming...
+        {/* Title — Finding Nemo Poster Style */}
+        <div className="space-y-2 animate-nemo-title">
+          <p className="text-sm font-nemo-sub tracking-[0.38em] uppercase text-sky-100/90 drop-shadow">
+            Finding Nemo Edition &bull; Just Keep Swimming
           </p>
-          <h1 className="text-5xl sm:text-7xl font-black tracking-tight leading-tight">
-            <span className="animate-fish-glow" style={{ color:'#ff6b35' }}>FISH</span>
-            {' '}
-            <span style={{
-              background:'linear-gradient(135deg, #00d4e8 0%, #38bdf8 50%, #00b4cc 100%)',
-              WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent',
-            }}>
-              HUNTER
+          <div className="inline-block">
+            <span className="block text-xl sm:text-2xl font-nemo text-white tracking-[0.22em] uppercase -mb-2 opacity-95">
+              FINDING
             </span>
-          </h1>
-          <p className="text-xs font-mono tracking-widest text-slate-500 uppercase">
+            <h1 className="text-5xl sm:text-7xl md:text-8xl font-nemo text-white tracking-tight leading-none select-none flex items-center justify-center gap-3">
+              <span>FISH</span>
+              <span className="text-nemo-coral">HUNTER</span>
+            </h1>
+            {/* Iconic Finding Nemo curved white ocean swoosh */}
+            <svg viewBox="0 0 420 26" className="w-full max-w-md mx-auto mt-1 drop-shadow-[0_4px_12px_rgba(0,40,90,0.5)]">
+              <path
+                d="M8,6 Q210,28 412,6 Q210,18 8,6 Z"
+                fill="#ffffff"
+              />
+            </svg>
+          </div>
+          <p className="text-xs font-mono tracking-widest text-sky-200/80 uppercase pt-1">
             Episode CIS045-3 &nbsp;&bull;&nbsp; The Great Barrier Reef Protocol
           </p>
         </div>
@@ -107,31 +113,30 @@ export const Home = () => {
         </div>
       </div>
 
-      {/* ── Hero Ocean Banner with real Nemo-style imagery ── */}
+      {/* ── Hero Ocean Banner with Finding Nemo Poster & Coral Imagery ── */}
       <div className="relative rounded-3xl overflow-hidden border-2 shadow-2xl group animate-float"
-        style={{ borderColor:'rgba(255,107,53,0.4)', boxShadow:'0 20px 60px rgba(0,10,30,0.6)', background:'rgba(1,20,45,0.85)' }}>
+        style={{ borderColor:'rgba(255,107,53,0.45)', boxShadow:'0 20px 60px rgba(0,20,55,0.65)', background:'rgba(0,28,61,0.85)' }}>
         <div className="relative h-72 sm:h-96 w-full overflow-hidden">
-          {/* Beautiful coral reef / ocean image from Unsplash */}
           <img
-            src="https://images.unsplash.com/photo-1546026423-cc4642628d2b?auto=format&fit=crop&w=1400&q=80"
-            alt="Coral Reef - Finding Nemo Ocean"
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-            style={{ filter:'brightness(0.55) saturate(1.3)' }}
+            src="/images/nemo-poster.jpg"
+            alt="Finding Nemo Coral Reef"
+            className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
+            style={{ filter:'brightness(0.65) saturate(1.15)' }}
           />
           {/* Cyan sonar scan */}
           <div className="sonar-scanner" />
-          <div className="absolute inset-0" style={{ background:'linear-gradient(to top, #010d1a 0%, rgba(1,13,26,0.3) 60%, transparent 100%)' }} />
+          <div className="absolute inset-0" style={{ background:'linear-gradient(to top, rgba(0,28,61,0.95) 0%, rgba(0,45,95,0.28) 55%, transparent 100%)' }} />
 
           {/* Title overlay */}
           <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-6">
-            <p className="text-sm font-mono tracking-[0.5em] uppercase mb-3 animate-bio-glow" style={{ color:'#00d4e8' }}>
+            <p className="text-sm font-nemo-sub tracking-[0.4em] uppercase mb-2 text-sky-200 animate-bio-glow">
               Coral Sea Research Division
             </p>
-            <h2 className="text-3xl sm:text-5xl font-black animate-fish-glow" style={{ color:'#ff6b35' }}>
+            <h2 className="text-3xl sm:text-5xl font-nemo text-white drop-shadow-[0_6px_18px_rgba(0,25,60,0.8)]">
               THE GREAT BARRIER FISH
             </h2>
-            <p className="mt-3 text-slate-300 text-sm max-w-md">
-              Crack the fish equation matrix — Nemo is counting on you.
+            <p className="mt-3 text-sky-100 text-sm max-w-md font-medium drop-shadow">
+              Crack the fish equation matrix — Nemo &amp; Dory are counting on you.
             </p>
           </div>
         </div>

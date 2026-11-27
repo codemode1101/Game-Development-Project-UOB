@@ -59,7 +59,7 @@ export const PageTransitionLoader = () => {
       className={`fixed inset-0 z-50 flex flex-col items-center justify-center transition-opacity duration-500 select-none ${
         progress >= 100 ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
-      style={{ background: '#010d1a' }}
+      style={{ background: 'linear-gradient(180deg, #008ee6 0%, #004e92 48%, #001f44 100%)' }}
     >
       {/* Nemo ocean background grid & ambient */}
       <div className="absolute inset-0" style={{ background:'radial-gradient(circle at center, rgba(0,212,232,0.07) 0%, rgba(255,107,53,0.04) 40%, transparent 70%)' }} />
@@ -104,11 +104,14 @@ export const PageTransitionLoader = () => {
 
       {/* Numerical Percentage Display */}
       <div className="text-center space-y-3 z-10 max-w-sm px-4">
+        <p className="text-xs font-nemo tracking-[0.25em] uppercase text-white/90">
+          FINDING FISH HUNTER
+        </p>
         <div className="flex items-baseline justify-center space-x-1">
-          <span className="text-4xl sm:text-5xl font-black font-mono tracking-tight animate-fish-glow" style={{ color:'#ff6b35' }}>
+          <span className="text-4xl sm:text-5xl font-nemo tracking-tight text-white drop-shadow-[0_4px_14px_rgba(0,30,70,0.7)]">
             {progress < 10 ? `0${progress}` : progress}
           </span>
-          <span className="text-lg font-bold font-mono" style={{ color:'#ff8c42' }}>%</span>
+          <span className="text-lg font-nemo" style={{ color:'#ffd500' }}>%</span>
         </div>
 
         {/* Ocean Dive Progress Track */}
