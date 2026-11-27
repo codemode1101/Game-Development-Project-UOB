@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Eye, Image as ImageIcon, Loader2, Fish } from 'lucide-react';
+import { Eye, Image as ImageIcon, Fish } from 'lucide-react';
+import { CyberLoader } from './CyberLoader';
 
 export const PuzzleImage = ({ imageUrl, roundNumber }) => {
   const [loaded, setLoaded] = useState(false);
@@ -21,11 +22,12 @@ export const PuzzleImage = ({ imageUrl, roundNumber }) => {
         {/* Deep Ocean Sonar Scan Animation */}
         {loaded && !error && <div className="sonar-scanner" />}
         {!loaded && !error && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center space-y-3 bg-slate-900/90 text-cyan-400">
-            <Loader2 className="w-8 h-8 animate-spin" />
-            <p className="text-sm font-mono tracking-wider animate-pulse">
-              ANALYZING FISH PUZZLE STREAM...
-            </p>
+          <div className="absolute inset-0 flex flex-col items-center justify-center bg-slate-900/95 z-20">
+            <CyberLoader
+              size="sm"
+              message="STREAMING PUZZLE MATRIX"
+              subtext="Decoding high-resolution image vector"
+            />
           </div>
         )}
 

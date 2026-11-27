@@ -2,6 +2,7 @@ import React from 'react';
 import { Navigate, useLocation, Link } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import { ShieldAlert, ArrowLeft, Loader2 } from 'lucide-react';
+import { CyberLoader } from './CyberLoader';
 
 export const AdminRoute = ({ children }) => {
   const { user, isAuthenticated, loading } = useAuth();
@@ -9,9 +10,12 @@ export const AdminRoute = ({ children }) => {
 
   if (loading) {
     return (
-      <div className="min-h-[60vh] flex flex-col items-center justify-center space-y-4">
-        <Loader2 className="w-10 h-10 text-cyan-400 animate-spin" />
-        <p className="text-cyan-400 font-mono text-sm tracking-wide">Validating Security Clearance...</p>
+      <div className="min-h-[70vh] flex items-center justify-center px-4">
+        <CyberLoader
+          size="md"
+          message="VERIFYING SECURITY CLEARANCE"
+          subtext="Validating Role-Based Access Control (RBAC) token claims"
+        />
       </div>
     );
   }
