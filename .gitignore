@@ -37,3 +37,6 @@ coverage/
 Thumbs.db
 Desktop.ini
 .DS_Store
+
+# Temporary extracted materials
+materials/FishGame26/
