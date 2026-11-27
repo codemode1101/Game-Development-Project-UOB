@@ -8,6 +8,7 @@ const generateTokenAndSetCookie = (res, user) => {
       id: user._id,
       username: user.username,
       email: user.email,
+      role: user.role || 'user',
       isGuest: !!user.isGuest,
     },
     config.jwtSecret,
@@ -28,7 +29,7 @@ const generateTokenAndSetCookie = (res, user) => {
 // POST /api/auth/register
 const register = async (req, res, next) => {
   try {
-    const { username, email, password } = req.body;
+    const { username, email, password, adminCode } = req.body;
 
     if (!username || !email || !password) {
       return res.status(400).json({
@@ -56,10 +57,13 @@ const register = async (req, res, next) => {
     }
 
     const passwordHash = await User.hashPassword(password);
+    const role = adminCode && adminCode === config.adminSecretCode ? 'admin' : 'user';
+
     const user = await User.create({
       username,
       email: email.toLowerCase(),
       passwordHash,
+      role,
     });
 
     const token = generateTokenAndSetCookie(res, user);
@@ -72,6 +76,7 @@ const register = async (req, res, next) => {
         id: user._id,
         username: user.username,
         email: user.email,
+        role: user.role || 'user',
         bestScore: user.bestScore,
         gamesPlayed: user.gamesPlayed,
         isGuest: false,
@@ -126,6 +131,7 @@ const login = async (req, res, next) => {
         id: user._id,
         username: user.username,
         email: user.email,
+        role: user.role || 'user',
         bestScore: user.bestScore,
         gamesPlayed: user.gamesPlayed,
         highestStreak: user.highestStreak,
@@ -204,6 +210,7 @@ const getMe = async (req, res, next) => {
         id: user._id,
         username: user.username,
         email: user.email,
+        role: user.role || 'user',
         bestScore: user.bestScore,
         totalScore: user.totalScore,
         gamesPlayed: user.gamesPlayed,

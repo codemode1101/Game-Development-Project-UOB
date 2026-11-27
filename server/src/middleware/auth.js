@@ -57,4 +57,27 @@ const optionalAuth = (req, res, next) => {
   next();
 };
 
-module.exports = { requireAuth, optionalAuth };
+/**
+ * Role-Based Access Control (RBAC) Middleware:
+ * Verifies that the authenticated user possesses the 'admin' role.
+ * Must be mounted AFTER requireAuth.
+ */
+const requireAdmin = (req, res, next) => {
+  if (!req.user) {
+    return res.status(401).json({
+      success: false,
+      message: 'Access denied: Authentication required',
+    });
+  }
+
+  if (req.user.role !== 'admin') {
+    return res.status(403).json({
+      success: false,
+      message: 'Access forbidden: Administrator privileges required',
+    });
+  }
+
+  next();
+};
+
+module.exports = { requireAuth, optionalAuth, requireAdmin };

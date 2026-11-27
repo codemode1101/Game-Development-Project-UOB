@@ -8,6 +8,7 @@ const authRoutes = require('./routes/auth.routes');
 const gameRoutes = require('./routes/game.routes');
 const leaderboardRoutes = require('./routes/leaderboard.routes');
 const userRoutes = require('./routes/user.routes');
+const adminRoutes = require('./routes/admin.routes');
 const errorHandler = require('./middleware/errorHandler');
 
 const app = express();
@@ -62,6 +63,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/game', gameRoutes);
 app.use('/api/leaderboard', leaderboardRoutes);
 app.use('/api/users', userRoutes);
+app.use('/api/admin', adminRoutes);
 
 // 404 handler for unknown endpoints
 app.use((req, res, next) => {

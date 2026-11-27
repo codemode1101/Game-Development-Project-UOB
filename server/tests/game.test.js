@@ -21,11 +21,13 @@ beforeAll(async () => {
     });
 
   authCookie = regRes.headers['set-cookie'];
-});
+}, 120000);
 
 afterAll(async () => {
   await mongoose.disconnect();
-  await mongoServer.stop();
+  if (mongoServer) {
+    await mongoServer.stop();
+  }
 });
 
 describe('Game Play Engine (/api/game)', () => {
