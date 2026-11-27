@@ -51,7 +51,7 @@ app.use(cookieParser());
 app.get('/api/health', (req, res) => {
   res.json({
     status: 'ok',
-    game: 'Heart Hunter API',
+    game: 'Fish Hunter API',
     uptime: process.uptime(),
     timestamp: new Date().toISOString(),
   });

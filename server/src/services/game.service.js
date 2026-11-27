@@ -1,5 +1,5 @@
 const Game = require('../models/Game');
-const heartService = require('./heart.service');
+const fishService = require('./fish.service');
 const bus = require('../events/bus');
 
 // Level durations in seconds
@@ -32,8 +32,8 @@ class GameService {
     const level = 1;
     const timeAllowed = LEVEL_CONFIG[level].duration;
 
-    // Fetch initial puzzle from Heart API via adapter
-    const puzzle = await heartService.fetchPuzzle();
+    // Fetch initial puzzle from Fish Game API via adapter
+    const puzzle = await fishService.fetchPuzzle();
 
     const startedAt = new Date();
     // 2.5s network latency buffer for fair timer expiration on server
@@ -43,7 +43,7 @@ class GameService {
       roundNumber: 1,
       imageUrl: puzzle.imageUrl,
       solution: puzzle.solution,
-      carrots: puzzle.carrots,
+      chest: puzzle.chest,
       timeAllowed,
       startedAt,
       expiresAt,
@@ -246,8 +246,8 @@ class GameService {
     game.level = this.getLevelForRound(game.currentRoundNumber);
     const nextTimeAllowed = LEVEL_CONFIG[game.level].duration;
 
-    // Fetch next puzzle from Heart API
-    const puzzle = await heartService.fetchPuzzle();
+    // Fetch next puzzle from Fish Game API
+    const puzzle = await fishService.fetchPuzzle();
     const nextStartedAt = new Date();
     const nextExpiresAt = new Date(nextStartedAt.getTime() + (nextTimeAllowed + 2.5) * 1000);
 
@@ -255,7 +255,7 @@ class GameService {
       roundNumber: game.currentRoundNumber,
       imageUrl: puzzle.imageUrl,
       solution: puzzle.solution,
-      carrots: puzzle.carrots,
+      chest: puzzle.chest,
       timeAllowed: nextTimeAllowed,
       startedAt: nextStartedAt,
       expiresAt: nextExpiresAt,

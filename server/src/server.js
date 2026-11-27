@@ -22,11 +22,11 @@ const startServer = async () => {
     // 5. Start listening for incoming traffic
     httpServer.listen(config.port, () => {
       console.log(`===============================================`);
-      console.log(` ❤️ Heart Hunter Game Server Running`);
+      console.log(` 🐟 Fish Hunter Game Server Running`);
       console.log(` 🚀 Port: ${config.port}`);
       console.log(` 🌍 Environment: ${config.nodeEnv}`);
       console.log(` 🔗 Client URL: ${config.clientUrl}`);
-      console.log(` 🎯 Heart API: ${config.heartApiUrl}`);
+      console.log(` 🎯 Fish API: ${config.fishApiUrl}`);
       console.log(`===============================================`);
     });
   } catch (error) {
