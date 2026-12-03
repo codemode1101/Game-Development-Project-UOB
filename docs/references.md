@@ -1,6 +1,6 @@
 # Academic Declaration & External References Log
 
-**Student Name:** Bijon  
+**Student Name:** T.Venujan  
 **Unit Title & Code:** CIS045-3 Distributed Service Architectures  
 **Assignment Title:** Coursework: Video Presentation & Software Artefact (Fish Game API)  
 **Institution:** University of Bedfordshire (UOB)  

@@ -2,8 +2,8 @@
 
 > **University of Bedfordshire (UOB) Coursework Project**  
 > **Unit:** CIS045-3 Distributed Service Architectures  
-> **Student:** Bijon  
-> **Repository:** [Bijonn/Game-Development-Project-UOB](https://github.com/Bijonn/Game-Development-Project-UOB)  
+> **Student:** T.Venujan  
+> **Repository:** [codemode1101/Game-Development-Project-UOB](https://github.com/codemode1101/Game-Development-Project-UOB)  
 > **Live Tests Status:** ✅ 15 / 15 Automated Integration Tests Passing  
 
 ---
@@ -133,7 +133,7 @@ heart-hunter/
 Clone the repository and install all dependencies:
 
 ```bash
-git clone https://github.com/Bijonn/Game-Development-Project-UOB.git
+git clone https://github.com/codemode1101/Game-Development-Project-UOB.git
 cd Game-Development-Project-UOB
 npm run install:all
 ```

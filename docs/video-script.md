@@ -1,6 +1,6 @@
 # Fish Hunter — 10-Minute Video Presentation Script
 
-**Author / Presenter:** Bijon  
+**Author / Presenter:** T.Venujan  
 **Unit Title & Code:** CIS045-3 Distributed Service Architectures  
 **Coursework:** Video Presentation on Distributed Web Game (Fish Game API)  
 **Target Duration:** Exactly 10:00 Minutes (Timed sections below)  
@@ -11,7 +11,7 @@
 ## Section 1: Live Demonstration (0:00 – 1:00)
 * **Visual on Screen:** Browser window showing the Fish Hunter landing page, opening side-by-side with a second incognito browser window.
 
-> *"Hello everyone and welcome. My name is Bijon, and today I am presenting **Fish Hunter**, a real-time, distributed web game built on the MERN stack with Socket.io and Dr. Marc Conrad’s Fish Game API for unit CIS045-3 Distributed Service Architectures.*
+> *"Hello everyone and welcome. My name is T.Venujan, and today I am presenting **Fish Hunter**, a real-time, distributed web game built on the MERN stack with Socket.io and Dr. Marc Conrad’s Fish Game API for unit CIS045-3 Distributed Service Architectures.*
 >
 > *Let’s begin with a live demonstration of the gameplay and real-time synchronization.*
 >
